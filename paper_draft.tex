@@ -1,0 +1,389 @@
+\documentclass[UTF8,10pt,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.0cm, right=2.0cm, top=2.3cm, bottom=2.3cm}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\graphicspath{{./}{E:/Workspace/graphene_hydro_channel/}}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,labelsep=space}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.22}
+
+\ctexset{
+  section = {
+    format = \large\bfseries\raggedright,
+    beforeskip = 1.2ex plus 0.3ex minus 0.2ex,
+    afterskip = 0.8ex plus 0.2ex
+  },
+  subsection = {
+    format = \normalsize\bfseries\raggedright,
+    beforeskip = 1.0ex plus 0.2ex minus 0.1ex,
+    afterskip = 0.5ex plus 0.1ex
+  }
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 二维黏性电子模块化通道中的排列依赖非局域流体力学耦合、\\[0.3em] 近邻成对相互作用律与边界滑移诱导反转\par}
+  \vspace{0.8em}
+  {\large\bfseries Ordering-Dependent Nonlocal Hydrodynamic Coupling, Nearest-Neighbor Pairwise\\[0.2em] Interaction Law, and Slip-Induced Polarity Inversion in Modular 2D Viscous Electron Channels\par}
+  \vspace{0.9em}
+  {\large\bfseries 程天宇}\\[0.25em]
+  {\small （中南大学 粉末冶金研究院，湖南 长沙 410083）}\\[0.45em]
+  {\normalsize\bfseries Tianyu Cheng}\\[0.15em]
+  {\small\itshape Powder Metallurgy Research Institute, Central South University, Changsha 410083, China}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.6em}
+
+\noindent\textbf{摘要：}在电子--电子动量守恒散射主导的二维黏性电子输运体系（如高迁移率封装石墨烯）中，非局域动量扩散破坏了串联几何元件电阻的欧姆可加性。已有研究主要集中于修饰单个弯道或收缩结构的边界形状以降低电阻（几何优化）；本文则系统研究一个互补问题：\textbf{在严格固定所有构成模块的几何形状、总面积与周长的前提下，仅改变串联排列次序所引发的排列依赖非局域流体力学耦合（ordering-dependent nonlocal hydrodynamic coupling）}。基于改进型贴体 Taylor--Hood（P2/P1）混合有限元框架——引入针对高曲率强颈尖端（$r_c = 0.01247W$）的喉部--壁面平滑三次加密、grad-div 质量守恒校验、精确绝缘侧壁 P2 欧姆拉普拉斯求解（$D = 0$）及严格弯曲壁面 Navier 滑移边界条件（$\lambda_b = \ell_b/W \in [0, \infty]$）——本文取得了四项核心结果：（1）加密网格在同等自由度下将截面通量误差压低 $11\text{--}32$ 倍、彻底消除喉部电势过冲并恢复 $O(h^{3.80})$ 近最优收敛，精确锁定参考构型 A（\texttt{M-\_-S-S-\_-M}）与 B（\texttt{S-M-S-M-\_-\_}）在无滑移极限下的连续值 $\Delta(0) = +0.1148\%$、$\Delta(\infty) = -0.0999\%$ 及过零 Gurzhi 长度 $D^*_\infty = 0.3842 \pm 0.0001$，同时揭示 $D \approx 0.08$ 处无滑移边界层诱导的非单调正峰（$+0.1741\%$）。（2）通过对欧姆耗散做精确方差分解 $\Delta R_{\mathrm{drag}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v}$（严格满足一维水力下界差 $\Delta R_{\mathrm{1D}} \equiv 0$），定量证实 A 的欧姆惩罚源于轴向速度剖面非均匀方差（$\Delta R_{\mathrm{var},u} = +0.0439$），而射流准直使横向流速能量差在 $D > 0.11$ 后转负（$\Delta R_{\mathrm{trans},v} = -0.0083$），并与相邻双强颈腔室回流涡（回流通量 $0.688\%$）驱动的黏性减阻 $\Delta R_{\mathrm{visc}} < 0$ 直接竞争。（3）弯曲壁面 Navier 滑移扫描表明，参考几何（$w_M = 0.675W$）下的 I 型符号反转（$R_A > R_B \to R_A < R_B$）仅在强漫反射边界（$\lambda_b < 0.017$）内稳健；随着 $\lambda_b$ 增大，黏性过零边界 $w_M^{\mathrm{visc}}(\lambda_b)$ 向上移动并在临界滑移长度 $\lambda_b^* \approx 0.098$ 处穿越欧姆过零边界 $w_M^{\mathrm{ohm}} = 0.7020W$，从而在 $\lambda_b > 0.098$、$w_M \in (0.7020W, w_M^{\mathrm{visc}})$ 区间涌现出极性相反的 \textbf{II 型符号反转}（$R_A < R_B \to R_A > R_B$），且镜面散射极限（$\lambda_b \to \infty$）非但不削弱排列效应，反而将全谱展宽放大至 $12.05\%$。（4）对 \{\texttt{S, S, M, M, \_, \_}\} 全部 \textbf{48 种不等价排列}的穷举普查发现，50/1128 对构型在欧姆--黏性间发生排序反转，36/1128 对在无滑移--镜面边界间发生排序反转；全部 48 种排列的电阻谱可由一个仅含 5 个参数的\textbf{近邻成对流体力学相互作用模型}以 $R^2 = 0.9971\text{--}0.9991$ 的极高精度定量描述，其耦合比判据 $\mathcal{R}(D, \lambda_b, w_M) \equiv J_{SS}/J_{SM} \lessgtr 3$ 统一解释了 Gurzhi 长度过零、狭窄几何窗口与边界滑移极性翻转三类现象。
+
+\vspace{0.3em}
+\noindent\textbf{关键词：}二维电子流体力学；Stokes--Brinkman 方程；非局域排列耦合；近邻成对相互作用；Navier 滑移边界；混合有限元
+
+\vspace{0.5em}
+\noindent\textbf{Abstract:} In two-dimensional viscous electron fluids governed by momentum-conserving electron--electron scattering, nonlocal momentum diffusion breaks simple Ohmic resistance additivity for series geometric constrictions. While previous studies have investigated the optimization of individual channel geometries for reducing electron-flow resistance, here we investigate how the spatial ordering of fixed geometric modules affects the global resistance in a viscous electronic channel. Using an improved body-fitted Taylor--Hood (P2/P1) mixed finite element solver---featuring smooth cubic throat-and-wall mesh clustering for resolving the sharp tip curvature ($r_c = 0.01247W$), grad-div mass-conservation cross-checks, an exact P2 Laplace solver for the insulating-wall Ohmic limit ($D = 0$), and curved-wall Navier slip boundary conditions with dimensionless slip length $\lambda_b = \ell_b/W \in [0, \infty]$---we establish four main results. First, mesh clustering reduces cross-sectional flux errors by $11\text{--}32\times$, eliminates throat pressure overshoots, and restores near-optimal $O(h^{3.80})$ convergence, pinning down the continuum limits of reference layouts A (\texttt{M-\_-S-S-\_-M}) vs.\ B (\texttt{S-M-S-M-\_-\_}) at $\lambda_b = 0$ and $w_M = 0.675W$ to $\Delta(0) = +0.1148\%$, $\Delta(\infty) = -0.0999\%$, and $D^*_\infty = 0.3842 \pm 0.0001$, alongside a non-monotonic no-slip boundary-layer peak $\Delta_{\max} = +0.1741\%$ at $D \approx 0.08$. Second, an exact Ohmic variance decomposition $\Delta R_{\mathrm{drag}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v}$ (with identically vanishing 1D hydraulic bound difference $\Delta R_{\mathrm{1D}} \equiv 0$) demonstrates that the Ohmic penalty in layout A is driven by streamwise profile non-uniformity ($\Delta R_{\mathrm{var},u} > 0$), whereas jet collimation turns transverse flow energy negative ($\Delta R_{\mathrm{trans},v} < 0$) for $D > 0.11$ while cavity-vortex shielding lowers viscous dissipation ($\Delta R_{\mathrm{visc}} < 0$). Third, scanning $\lambda_b \in [0, \infty]$ reveals that Type-I sign reversal ($R_A > R_B \to R_A < R_B$) at $w_M = 0.675W$ is restricted to strongly diffusive boundaries ($\lambda_b < 0.017$); as $\lambda_b$ increases, the viscous zero-contrast boundary $w_M^{\mathrm{visc}}(\lambda_b)$ crosses the Ohmic boundary $w_M^{\mathrm{ohm}} = 0.7020W$ at a critical slip length $\lambda_b^* \approx 0.098$, giving rise to an inverted Type-II sign reversal ($R_A < R_B \to R_A > R_B$) for $\lambda_b > 0.098$ and amplifying the ordering contrast up to $12.05\%$ across permutations in the specular limit ($\lambda_b \to \infty$). Fourth, an exhaustive census of all 48 inequivalent permutations of \{\texttt{S, S, M, M, \_, \_}\} reveals widespread rank reordering (50/1128 Ohmic-to-viscous pairs; 36/1128 no-slip-to-specular pairs) and demonstrates that a 5-parameter nearest-neighbor pairwise hydrodynamic interaction model captures $R^2 = 0.9971\text{--}0.9991$ of the full 48-state spectrum, unifying all crossover and slip-inversion phenomena through the single dimensionless coupling ratio $\mathcal{R}(D, \lambda_b, w_M) \equiv J_{SS}/J_{SM} \lessgtr 3$.
+
+\vspace{0.3em}
+\noindent\textbf{Keywords:} 2D electron hydrodynamics; Stokes--Brinkman flow; ordering-dependent nonlocal coupling; nearest-neighbor pairwise interaction; Navier slip boundary condition; mixed finite element method
+
+\vspace{0.6em}
+\hrule
+\vspace{0.8em}
+
+\section{引言}
+
+在高迁移率六方氮化硼（hBN）封装石墨烯与超洁净二维半导体电子气中，当电子--电子动量守恒散射长度 $\ell_{ee}$ 远小于动量弛豫长度 $\ell_{\mathrm{mr}}$ 与器件特征宽度 $W$ 时，电荷输运进入黏性电子流体力学流区 \cite{Gurzhi1963,Levitov2016,Lucas2018}。该流区催生了一系列与经典欧姆输运截然不同的非局域输运现象，包括负非局域电阻与电流回流涡 \cite{Bandurin2016,Aharon2022}、窄缩结构的超弹道电导增强 \cite{Kumar2017,Guo2017}、泊肃叶流场直接成像 \cite{Sulpizio2019,Ku2020} 以及微通道黏性耗散的局域探测 \cite{Krebs2023}。
+
+近年来，二维电子流体的几何调控已成为凝聚态流体力学的重要前沿。在周期或无序势场 \cite{Hui2024}、反点超晶格 \cite{EstradaPRX2025} 以及单弯道与单收缩通道 \cite{EstradaPRB2025} 中，流道边界几何被证明能够深刻重构电流路径与总耗散。特别是 Estrada-\'Alvarez 等人 \cite{EstradaPRB2025} 结合二维流体力学模型、玻尔兹曼输运方程（BTE）与形状优化算法，研究了弯道与单收缩通道的边缘曲线优化，指出平滑/“软化”尖锐边缘可在粗糙与镜面边界下显著降低流体力学及弹道区电阻。另一方面，Kiselev 与 Schmalian \cite{Kiselev2019} 从动理学理论指出，二维电子流体的边界条件应由有限滑移长度 $\ell_b$（连接严格无滑移 $\ell_b = 0$ 与完全镜面无应力 $\ell_b \to \infty$）刻画，且真实边界散射性质会显著重塑通道内的流场与阻力分布。
+
+上述前沿工作主要着眼于\textbf{单个几何单元的局域边界形状优化}或无限周期阵列。本文则探讨一个互补且具有普遍流体力学意义的问题：\textbf{当所有构成模块的局域几何形状、总面积、周长与收缩喉宽完全固定时，仅重排这些模块在串联通道中的空间次序，会对全局电阻产生何种规律性影响？} 在简单一维欧姆电阻网络中，串联次序严格可交换；而在二维 Stokes--Brinkman 流体中，相邻模块间通过剪切层、流线准直与腔室回流涡发生\textbf{排列依赖的非局域流体力学耦合（ordering-dependent nonlocal hydrodynamic coupling）}，从而使电阻与排列次序相关，甚至在欧姆与黏性极限间引发电阻大小次序的符号反转。
+
+然而，若仅凭单一特例（如两个构型 A 与 B）在严格无滑移边界与均匀粗网格下的微小对比度（$\sim 0.1\%$）就作出物理论断，存在三方面严峻隐患：（i）高曲率收缩喉部在均匀网格下的质量守恒误差可能超过待分辨信号；（ii）仅比较两个构型无法判断符号反转是否为孤立巧合，也难以提炼出一般性的排列物理律；（iii）严格无滑移条件 $\mathbf{j}|_{\mathrm{wall}} = \mathbf{0}$ 仅代表强漫反射极限，结论对有限滑移长度 $\lambda_b = \ell_b/W$ 的鲁棒性尚不明确。
+
+为此，本文建立了一套经过严格基准校验的改进型贴体 P2/P1 混合有限元（及弯曲壁面 Navier 滑移与精确 $D=0$ 欧姆拉普拉斯）数值框架，依次完成了：（1）喉部--壁面加密网格收敛与连续极限锁定；（2）欧姆耗散的精确横截面方差分解；（3）全滑移区间 $\lambda_b \in [0, \infty]$ 的边界鲁棒性与翻转极性反转研究；（4）全部 \textbf{48 种不等价六段排列}的穷举普查与近邻成对流体力学相互作用律提炼。
+
+\section{物理模型、边界条件与精确耗散分解}
+
+\subsection{无量纲 Stokes--Brinkman 方程与对称应力形式}
+
+在稳态线性响应的二维连续电子流体模型中，面电流密度 $\mathbf{j} = (u, v)$ 与电化学势 $\phi$ 满足归一化 Stokes--Brinkman（Gurzhi）方程与不可压缩条件 \cite{Levitov2016,Lucas2018,Guo2017}：
+\begin{equation}
+  \alpha \mathbf{j} - \nabla \cdot \big(2\beta\,\varepsilon(\mathbf{j})\big) + \nabla \phi = \mathbf{0}, \qquad \nabla \cdot \mathbf{j} = 0,
+  \label{eq:sb}
+\end{equation}
+其中 $\varepsilon(\mathbf{j}) = \frac{1}{2}(\nabla\mathbf{j} + \nabla\mathbf{j}^T)$ 为对称应变率张量，空间坐标以直通道宽 $W = 1$ 无量纲化，总电流通量归一为 $I = \int_{-h(x)}^{h(x)} u(x,y)\,dy = 1$。无量纲 Gurzhi 长度为 $D = D_\nu / W = \sqrt{\nu\tau_{\mathrm{mr}}}/W$：有限 $D \in (0, \infty)$ 取 $(\alpha, \beta) = (1, D^2)$；纯黏性极限（$D \to \infty$）按黏性标度重新归一为 $(\alpha, \beta) = (0, 1)$；精确欧姆极限（$D \to 0$）黏性项消失，对应绝缘侧壁拉普拉斯方程 $\nabla^2\phi = 0$、$\mathbf{j} = -\nabla\phi$、$\partial_n\phi|_{\mathrm{wall}} = 0$。引入弯曲壁面有限滑移边界条件时，\textbf{必须采用对称应力形式 $2\beta\varepsilon(\mathbf{j})$}，以保证边界切向牵引力精确对应物理黏性剪应力 $\mathbf{t}\cdot(\boldsymbol{\sigma}\mathbf{n}) = 2\beta\,\mathbf{t}\cdot\varepsilon(\mathbf{j})\mathbf{n}$ \cite{Kiselev2019}。
+
+\subsection{模块化通道几何与 48 种不等价排列空间}
+
+通道总长 $L = 8.4W$，包含左右各长 $3W$ 的直引线（$x \in [0, 3]$ 与 $[5.4, 8.4]$）及中间 6 个等长（$\ell = 0.4W$）串联模块（$x \in [3.0, 5.4]$）。通道上下对称，上壁面半宽为分段 $C^3$ 光滑函数：
+\begin{equation}
+  h(x) = \frac{1 - a_k \sin^4\!\left(\dfrac{\pi (x - x_k)}{\ell}\right)}{2}, \qquad x \in [x_k, x_{k+1}],
+  \label{eq:wall}
+\end{equation}
+其中强收缩模块 \texttt{S} 喉宽 $w_S = 0.35W$（$a = 0.65$），中收缩模块 \texttt{M} 喉宽 $w_M \in [0.50W, 0.85W]$（参考值 $0.675W$，$a = 1 - w_M/W$），直模块 \texttt{\_} 宽度 $1.0W$（$a = 0$）。在强颈尖端处，曲率半径极小：
+\begin{equation}
+  h''_{\mathrm{tip}} = 2 a \left(\frac{\pi}{\ell}\right)^2 = 80.19\,W^{-1}, \qquad r_c = \frac{1}{h''_{\mathrm{tip}}} = 0.01247\,W, \qquad \max|h'(x)| = 3.316\ (73.2^\circ).
+  \label{eq:curvature}
+\end{equation}
+固定模块集合 \{\texttt{S, S, M, M, \_, \_}\}，共有 $6!/(2!2!2!) = 90$ 种排列。由线性 Stokes--Brinkman 方程的互易对称性，左右镜像排列总电阻严格相等；剔除镜像冗余（6 种左右自对称构型，其余 84 种成对镜像）后，完整的非等价构型空间恰好包含 \textbf{48 种独立排列}。参考对比构型为对称排列 \textbf{A}（\texttt{M-\_-S-S-\_-M}）与非对称排列 \textbf{B}（\texttt{S-M-S-M-\_-\_}）（图~\ref{fig:geom}a--b）。
+
+\subsection{弯曲壁面 Navier 滑移边界条件与解析基准}
+
+利用上下对称性仅求解上半域 $\Omega^+$（$y \in [0, h(x)]$）：中轴线 $y = 0$ 上 $v = 0$ 且 $\partial_y u = 0$；弯曲上壁面 $\Gamma_{\mathrm{wall}}$（外法向 $\mathbf{n} = (-h', 1)/\sqrt{1+h'^2}$，单位切向 $\mathbf{t} = (1, h')/\sqrt{1+h'^2}$）施加不可穿透与 Navier 有限滑移边界条件 \cite{Kiselev2019}：
+\begin{equation}
+  \mathbf{j} \cdot \mathbf{n} = 0, \qquad 2\,\mathbf{t} \cdot \varepsilon(\mathbf{j})\mathbf{n} = -\frac{1}{\lambda_b}\,(\mathbf{j} \cdot \mathbf{t}),
+  \label{eq:navier}
+\end{equation}
+其中 $\lambda_b = \ell_b / W \in [0, \infty]$ 为无量纲滑移长度（$\lambda_b = 0$ 为严格无滑移；$\lambda_b \to \infty$ 为完全镜面无应力自由滑移）。入口与出口（$x = 0, L$）施加同一充分发展解析剖面与单位通量 $I = 1$：
+\begin{equation}
+  u_{\mathrm{end}}(z; D, \lambda_b) = \begin{cases}
+    \dfrac{3(1 - z^2 + 4\lambda_b)}{2(1 + 6\lambda_b)}, & D = \infty, \\[8pt]
+    \dfrac{1 - A\cosh(kz)}{1 - A\sinh(k)/k}, & 0 < D < \infty,\ k = \dfrac{1}{2D},\ A = \dfrac{1}{\cosh k + 2\lambda_b k\sinh k},
+  \end{cases}
+  \label{eq:inlet}
+\end{equation}
+当 $\lambda_b \to \infty$ 时退化为均匀柱塞流 $u_{\mathrm{end}}(z) \equiv 1$。任意 $(D, \lambda_b)$ 直通道精确解析电阻为：
+\begin{equation}
+  R_{\mathrm{straight}}(D, \lambda_b) = \begin{cases}
+    \dfrac{12L}{1 + 6\lambda_b}, & D = \infty, \\[8pt]
+    \dfrac{L}{1 - \dfrac{\tanh(k)/k}{1 + 2\lambda_b k\tanh(k)}}, & 0 < D < \infty, \\[6pt]
+    L, & D = 0.
+  \end{cases}
+  \label{eq:straight}
+\end{equation}
+归一化总电阻由总输入功率（等于端面电势降 $R_\phi = \bar\phi(0) - \bar\phi(L)$）给出：
+\begin{equation}
+  R = R_{\mathrm{drag}} + R_{\mathrm{visc,bulk}} + R_{\mathrm{slip,wall}} = 2\int_{\Omega^+} \alpha|\mathbf{j}|^2\,dA + 2\int_{\Omega^+} 2\beta|\varepsilon(\mathbf{j})|^2\,dA + 2\int_{\Gamma_{\mathrm{wall}}} \frac{\beta}{\lambda_b}(\mathbf{j}\cdot\mathbf{t})^2\,ds.
+  \label{eq:power}
+\end{equation}
+
+\subsection{欧姆耗散的精确方差分解}
+
+对任意共享相同模块集合的两个排列 $\pi_1, \pi_2$，其一维水力平均欧姆下界 $R_{\mathrm{1D}} = \int_0^L \frac{I^2}{2h(x)}\,dx$ \textbf{严格恒等}（$\Delta R_{\mathrm{1D}} \equiv 0$），因此不能仅凭粗略的 Cauchy--Schwarz 不等式直接断言射流集中必然导致更高的欧姆耗散。体欧姆耗散可做精确三项正交分解：
+\begin{equation}
+  R_{\mathrm{drag}} = \underbrace{\int_0^L \frac{I^2}{2h(x)}\,dx}_{R_{\mathrm{1D}}\ (\text{与排列无关})} + \underbrace{2\int_{\Omega^+} \left(u - \frac{I}{2h(x)}\right)^2 dA}_{R_{\mathrm{var},u}\ (\text{轴向剖面非均匀方差})} + \underbrace{2\int_{\Omega^+} v^2\,dA}_{R_{\mathrm{trans},v}\ (\text{横向流速能量})},
+  \label{eq:var}
+\end{equation}
+从而任意两排列的欧姆耗散差严格满足：
+\begin{equation}
+  \Delta R_{\mathrm{drag}} = \Delta R_{\mathrm{var}, u} + \Delta R_{\mathrm{trans}, v}.
+  \label{eq:dvar}
+\end{equation}
+
+\section{改进型贴体混合有限元方法}
+
+采用解析贴体映射 $(x, z) \mapsto (x, y) = (x, z h(x))$ 将物理上半域映至矩形参考域 $[0, L] \times [0, 1]$，在三角形剖分上构建满足 LBB 稳定条件的 Taylor--Hood P2/P1 混合元 \cite{Taylor1973}，单元内部使用 7 点 5 阶 Dunavant 求积精确采样 $h(x)$ 与 $h'(x)$。针对均匀网格在强颈尖端（$r_c = 0.01247W$）欠分辨的问题，本工作实现了三项关键改进（图~\ref{fig:geom}c--d）：
+\begin{enumerate}
+  \item \textbf{喉部--壁面平滑三次加密}：每模块纵向 $s \in [-1, 1]$ 经 $t(s) = (1-c_x)s + c_x s^3$（$c_x = 0.72$）向喉部中心聚集（步长缩小至均匀网格的 $0.28\times$）；引线向模块接口以 $c_{\mathrm{lead}} = 0.75$ 加密；横向经 $z = 1 - [(1-c_z)(1-\zeta) + c_z(1-\zeta)^3]$（$c_z = 0.40$）向侧壁加密。所有排列与直通道共用同一参考网格以保持结构性误差对消。
+  \item \textbf{弯曲壁面 Navier 滑移的精确强--弱耦合}：对 $\lambda_b > 0$，沿弯曲上壁面全部 P2 边界边用 5 点 Gauss--Legendre 积分装配 1D Robin 摩擦项；随后构造稀疏正交旋转矩阵 $R_{\mathrm{rot}}$ 将壁面内节点旋转至局部切/法向 $(j_t, j_n)$，在 $\tilde A = R_{\mathrm{rot}}^T A R_{\mathrm{rot}}$ 中强约束 $j_n = 0$ 而保留 $j_t$ 自由求解。
+  \item \textbf{质量守恒校验与精确寻根}：支持可选 grad-div 稳定化 $\gamma\beta(\nabla\cdot\mathbf{j}, \nabla\cdot\mathbf{v})$ \cite{Olshanskii2009} 交叉验证，采用分段二次精确 Simpson 求积计算截面通量与流函数 $\psi(x, y)$，并用 Brent 算法（容差 $10^{-6}$）求解精确过零点 $D^*$。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_geometry_mesh.png}
+  \caption{模块化通道几何与贴体网格改进。(a) 对称构型 A（\texttt{M-\_-S-S-\_-M}）与 (b) 非对称构型 B（\texttt{S-M-S-M-\_-\_}）；(c) 基线均匀网格（$16\times 10$，$\Delta x / r_c = 2.00$）与 (d) 改进喉部--壁面加密网格（$16\times 10$，$\Delta x_{\min} / r_c = 0.56$）在 \texttt{S-S} 强颈区域的局部放大对比，橙色圆点标示强喉部尖端曲率中心位置（$r_c = 0.0125W$）。}
+  \label{fig:geom}
+\end{figure}
+
+\section{数值验证与网格收敛性分析}
+
+在 $24\times 16$ 加密网格上对式~(\ref{eq:straight}) 的直通道解析解进行了全 $(D, \lambda_b)$ 基准检验：当 $D = \infty$ 时，从 $\lambda_b = 0$（$100.8$）经 $\lambda_b = 0.05, 0.2, 1.0$ 直至完全镜面 $\lambda_b = \infty$（$0$），相对误差均在 $10^{-15}\text{--}10^{-12}$；有限 $D \in [0.04, 5.0]$ 且任意 $\lambda_b$ 误差为 $10^{-15}\text{--}4.5\times 10^{-7}$；$D = 0$ 欧姆极限达 $1.1\times 10^{-11}$。在弯曲构型 A 上，无滑移时 $R$ 与 $R_\phi$ 一致至 $10^{-12}$；$\lambda_b \in (0, \infty]$ 时 $36\times 22$ 网格功率平衡相对残差 $|R - R_\phi|/R$ 仅为 $4.9\text{--}6.6\times 10^{-6}$。
+
+\begin{table}[htbp]
+  \centering
+  \caption{纯黏性极限（$D = \infty$）与精确欧姆极限（$D = 0$）的网格收敛对比（$w_M = 0.675W, \lambda_b = 0$）}
+  \label{tab:conv}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcrrrrrrr}
+    \toprule
+    离散方案 & 网格 $n\times m$ & $N_{\mathrm{dof}}$ & $R_A$ & $R_B$ & $\Delta$ (\%) & $\|\nabla\cdot\mathbf{j}\|_{L^2}$ (A) & 最大通量误差 & $\max\phi$ (A) \\
+    \midrule
+    均匀 P2/P1 & $16\times 10$ & 15,253 & 250.9972 & 251.2203 & $-0.08881$ & 1.5748 & $4.17\times 10^{-3}$ & $+20.35$ \\
+    均匀 P2/P1 & $24\times 16$ & 35,843 & 250.7233 & 250.9640 & $-0.09591$ & 0.8709 & $1.46\times 10^{-3}$ & $+30.50$ \\
+    均匀 P2/P1 & $36\times 22$ & 73,193 & 250.4329 & 250.6801 & $-0.09859$ & 0.4514 & $3.75\times 10^{-4}$ & $+24.16$ \\
+    均匀 P2/P1 & $48\times 28$ & 123,503 & 250.3197 & 250.5688 & $-0.09941$ & 0.2658 & $1.03\times 10^{-4}$ & $+8.49$ \\
+    \midrule
+    \textbf{加密 P2/P1} & $16\times 10$ & 15,253 & 251.0215 & 251.2689 & $-0.09847$ & 0.8213 & $3.48\times 10^{-4}$ & $+6.60$ \\
+    \textbf{加密 P2/P1} & $24\times 16$ & 35,843 & 250.4468 & 250.6950 & $-0.09901$ & 0.4031 & $9.29\times 10^{-5}$ & $+3.54$ \\
+    \textbf{加密 P2/P1} & $36\times 22$ & 73,193 & 250.2817 & 250.5314 & $-0.09965$ & 0.2060 & $2.28\times 10^{-5}$ & $+1.60$ \\
+    \textbf{加密 P2/P1} & $48\times 28$ & 123,503 & 250.2474 & 250.4974 & $-0.09981$ & 0.1239 & $\mathbf{9.16\times 10^{-6}}$ & $\mathbf{0.00}$ \\
+    \textbf{加密 P2/P1} & $64\times 36$ & 212,243 & 250.2345 & 250.4847 & $\mathbf{-0.09988}$ & $\mathbf{0.0736}$ & $\mathbf{3.22\times 10^{-6}}$ & $\mathbf{0.00}$ \\
+    加密+GD ($\gamma=2$) & $48\times 28$ & 123,503 & 250.2523 & 250.5022 & $-0.09976$ & $\mathbf{0.0914}$ & $\mathbf{5.71\times 10^{-6}}$ & $+4.30$ \\
+    \textbf{Richardson 外推} & $\infty$ & $\infty$ & \textbf{250.2272} & \textbf{250.4775} & $\mathbf{-0.09992}$ & 0 & 0 & 0 \\
+    \midrule
+    欧姆 P2 ($D=0$) & $64\times 36$ & 53,517 & \textbf{9.630512} & \textbf{9.619468} & $\mathbf{+0.11482}$ & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{过零特征 Gurzhi 长度 $D^*$ 的加密网格收敛与独立校验（$w_M = 0.675W, \lambda_b = 0$）}
+  \label{tab:dstar}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{ccrrrrr}
+    \toprule
+    网格 $n\times m$ & 稳定化 $\gamma$ & $N_{\mathrm{dof}}$ & $\Delta(0.38)$ (\%) & $\Delta(0.39)$ (\%) & Brent 精确 $D^*$ & $D=0.38$ 通量误差 \\
+    \midrule
+    $24\times 16$ & 0 & 35,843 & $+0.002279$ & $-0.001495$ & 0.385980 & $9.38\times 10^{-5}$ \\
+    $36\times 22$ & 0 & 73,193 & $+0.001812$ & $-0.001968$ & 0.384733 & $2.30\times 10^{-5}$ \\
+    $36\times 22$ & 2 & 73,193 & $+0.001908$ & $-0.001872$ & 0.384986 & $1.52\times 10^{-5}$ \\
+    $48\times 28$ & 0 & 123,503 & $+0.001695$ & $-0.002086$ & 0.384422 & $9.44\times 10^{-6}$ \\
+    $64\times 36$ & 0 & 212,243 & $+0.000491$ (@0.383) & $-0.000269$ (@0.385) & \textbf{0.384292} & $\mathbf{3.28\times 10^{-6}}$ \\
+    \textbf{Richardson 外推} & 0 & $\infty$ & --- & --- & $\mathbf{0.384206}$ ($p=3.40$) & 0 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+表~\ref{tab:conv}、表~\ref{tab:dstar} 与图~\ref{fig:conv} 表明：喉部加密将同等自由度（$48\times 28$）下的最大截面通量误差降低了 \textbf{11.3 倍}（$64\times 36$ 降至 $3.22\times 10^{-6}$，降低 \textbf{32 倍}），彻底消除了强颈尖端的虚假 P1 电势过冲（$\max\phi: +30.5 \to 0.00$），并将绝对电阻收敛阶由 $O(h^2)$ 恢复至近理论最优阶 $p = 3.80$。在过零区，加密网格的截面通量误差首次显著低于待分辨对比信号（$1.7\times 10^{-5}$），无需依赖误差对消假设即严格锁定了无滑移参考几何的连续过零点 $\mathbf{D^*_\infty = 0.38421 \pm 0.0001}$。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_convergence.png}
+  \caption{改进型加密混合元的收敛性检验。(a) 纯黏性电阻 $R_A$ 收敛；(b) 最大截面通量误差与 $\|\nabla\cdot\mathbf{j}\|_{L^2}$ 双对数衰减；(c) 纯黏性对比度 $\Delta(D=\infty)$ 收敛至 $-0.0999\%$ 并与既有流函数法对比；(d) 过零特征长度 $D^*$ 收敛至 $D^*_\infty = 0.38421$。}
+  \label{fig:conv}
+\end{figure}
+
+\section{无滑移流场拓扑、精确方差分解与非单调渡越机制}
+
+在纯黏性无滑移极限下（图~\ref{fig:vort}），构型 A 在相邻双强颈 \texttt{S-S} 腔室（$x \in [4.07, 4.33]$，涡心 $x = 4.200W, y = \pm 0.330W$）内激发出一对显著的对称回流涡，回流通量占总电流 \textbf{$0.688\%$}（$\min u_x = -0.0337$），使中心射流在两道强颈之间保持准直；而构型 B 仅形成三对扁平弱涡，单个回流通量仅 \textbf{$0.200\%\text{--}0.229\%$}（$\min u_x = -0.0180$）。按模块归并纯黏性耗散（图~\ref{fig:mech}c）显示，$2\times\texttt{S}$ 差 $+0.28$、$2\times\texttt{M}$ 差 $-6.74$、$2\times\texttt{\_}$ 直段差 $+9.35$、$2\times\texttt{Lead}$ 差 $-3.14$，相互抵消后留下 $-0.25$（$-0.0998\%$）的二阶非加和残余。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_flow_vortices.png}
+  \caption{纯黏性无滑移极限（$D = \infty$，$48\times 28$ 加密网格）下构型 A 与 B 的归一化电流密度 $|\mathbf{j}|/(I/W)$ 与精确流函数等值线（白色为主流线，红色为 $\psi > 0.5$ 回流涡流线）。}
+  \label{fig:vort}
+\end{figure}
+
+结合式~(\ref{eq:dvar}) 的精确方差分解（表~\ref{tab:var} 与图~\ref{fig:mech}a--b，所有算例严格满足 $\Delta R_{\mathrm{1D}} = 0.0\times 10^0$），$\Delta(D)$ 跨越 $[0, \infty]$ 揭示了两项核心机制：（1）\textbf{轴向方差与横向能量的符号分化}：在 $D = 0$ 欧姆极限下，$\Delta R_{\mathrm{var},u} = +0.00613$（$55.5\%$）与 $\Delta R_{\mathrm{trans},v} = +0.00491$（$44.5\%$）同为正；而当 $D > 0.11$ 时，构型 A 的 \texttt{S-S} 射流准直抑制了腔室内的横向扩张--再收缩，使\textbf{$\Delta R_{\mathrm{trans},v}$ 反号为负}（$D = 0.384$ 处为 $-0.00833$），同时射流集中叠加回流将轴向方差差推高至 $\Delta R_{\mathrm{var},u} = +0.04385$，成为净欧姆惩罚 $\Delta R_{\mathrm{drag}} > 0$ 的唯一正源。（2）\textbf{非单调边界层峰值（$D \approx 0.08$）}：在 $0 < D \lesssim 0.14$ 区间，无滑移侧壁建立薄 Gurzhi 边界层而腔室回流涡尚未成型（回流通量 $< 0.15\%$），$\Delta R_{\mathrm{var},u}$、$\Delta R_{\mathrm{trans},v}$ 与 $\Delta R_{\mathrm{visc}}$ 三者同正，推动对比度冲高至非单调正峰 $+0.1741\%$；随后回流涡壮大驱动 $\Delta R_{\mathrm{visc}} \approx -0.250\,D^2$ 转负，于 $D^*_\infty = 0.3842$ 处实现精确抵消。
+
+\begin{table}[htbp]
+  \centering
+  \caption{全 $D$ 区间精确欧姆方差与黏性耗散拆解（$36\times 22$ 加密网格，$w_M = 0.675W, \lambda_b = 0$，$\Delta R_{\mathrm{1D}} \equiv 0$）}
+  \label{tab:var}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{crrrrrr}
+    \toprule
+    $D = D_\nu/W$ & $\Delta$ (\%) & $\Delta R_{\mathrm{drag}}$ & $\Delta R_{\mathrm{var},u}$ (轴向方差差) & $\Delta R_{\mathrm{trans},v}$ (横向能量差) & $\Delta R_{\mathrm{visc}}$ (黏性差) & A 回流通量 (\%) \\
+    \midrule
+    $0$ (拉普拉斯) & $\mathbf{+0.1148}$ & $+0.01104$ & $\mathbf{+0.00613}$ & $\mathbf{+0.00491}$ & $0$ & $0$ \\
+    $0.04$ & $+0.1558$ & $+0.01409$ & $+0.01000$ & $+0.00409$ & $+0.00291$ & $0.025$ \\
+    $0.08$ & $\mathbf{+0.1741}$ & $+0.01797$ & $+0.01561$ & $+0.00237$ & $\mathbf{+0.00399}$ & $0.013$ \\
+    $0.12$ & $+0.1662$ & $+0.02240$ & $+0.02314$ & $\mathbf{-0.00073}$ & $+0.00237$ & $0.152$ \\
+    $0.15$ & $+0.1482$ & $+0.02557$ & $+0.02837$ & $-0.00280$ & $\mathbf{-0.00028}$ & $0.270$ \\
+    $0.25$ & $+0.0716$ & $+0.03222$ & $+0.03883$ & $-0.00661$ & $-0.01268$ & $0.496$ \\
+    $0.384$ & $+0.0003$ & $+0.03553$ & $\mathbf{+0.04385}$ & $\mathbf{-0.00833}$ & $-0.03539$ & $0.600$ \\
+    $0.55$ & $-0.0432$ & $+0.03697$ & $+0.04601$ & $-0.00905$ & $-0.07479$ & $0.643$ \\
+    $1.00$ & $-0.0806$ & $+0.03799$ & $+0.04753$ & $-0.00955$ & $-0.24943$ & $0.672$ \\
+    $2.50$ & $-0.0965$ & $+0.03837$ & $+0.04810$ & $-0.00973$ & $-1.56033$ & $0.682$ \\
+    $\infty$ & $\mathbf{-0.0997}$ & $0$ & $0$ & $0$ & $-0.24966$ & $0.685$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig4_crossover_mechanism.png}
+  \caption{欧姆--黏性渡越机制与精确方差分解。(a) $\Delta(D)$ 完整非单调对比曲线；(b) 精确分解 $\Delta R_{\mathrm{tot}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v} + \Delta R_{\mathrm{visc}}$（$\Delta R_{\mathrm{1D}} \equiv 0$）；(c) 纯黏性极限下按模块归并的耗散差重分配。}
+  \label{fig:mech}
+\end{figure}
+
+\section{弯曲壁面有限滑移长度的鲁棒性与极性反转}
+
+表~\ref{tab:slip} 与图~\ref{fig:slip} 系统检验了无量纲 Navier 滑移长度 $\lambda_b = \ell_b / W \in [0, \infty]$ 对序列效应与符号反转的影响 \cite{EstradaPRB2025,Kiselev2019}：
+\begin{enumerate}
+  \item \textbf{固定参考几何（$w_M = 0.675W$）下的 I 型反转对滑移敏感}：随 $\lambda_b$ 从 $0$ 增至 $0.010$，$D^*$ 由 $0.385$ 右移至 $0.541$；当 $\lambda_b > \lambda_{b,c} \approx 0.017$ 时 $\Delta(\infty)$ 转正，固定几何上的 I 型反转消失。
+  \item \textbf{镜面散射极限下序列效应剧烈放大}：当 $\lambda_b \to \infty$（完全镜面无应力边界）时，弯曲壁面诱发的拉伸/压缩体应变使构型 A 仍保持 $145.14$ 的纯黏性电阻与 $0.764\%$ 的强腔室回流涡，且 $w_M = 0.675W$ 的对比度由 $-0.10\%$ 暴增至 $\mathbf{+2.88\%}$（$w_M = 0.50W$ 处更达 $\mathbf{+7.90\%}$）。
+  \item \textbf{临界滑移长度 $\lambda_b^* \approx 0.098$ 诱导极性翻转（Type-I $\to$ Type-II）}：黏性过零边界 $w_M^{\mathrm{visc}}(\lambda_b)$ 随 $\lambda_b$ 单调上移并在 $\lambda_b^* \approx 0.098$ 处穿越固定欧姆过零边界 $w_M^{\mathrm{ohm}} = 0.7020W$（图~\ref{fig:slip}b）。漫反射区（$\lambda_b < 0.098$）在 $w_M \in (w_M^{\mathrm{visc}}, 0.7020)$ 内发生 \textbf{I 型反转}（欧姆 $R_A > R_B \to$ 黏性 $R_A < R_B$）；而半镜面至完全镜面区（$\lambda_b > 0.098$）则在更宽窗口 $w_M \in (0.7020, w_M^{\mathrm{visc}})$（镜面极限为 $[0.7020, 0.7549]$）内发生极性相反的 \textbf{II 型反转}（欧姆 $R_A < R_B \to$ 黏性 $R_A > R_B$）。
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{弯曲壁面 Navier 滑移长度 $\lambda_b = \ell_b/W$ 扫描与反转窗口演化（$36\times 22$ 加密网格，$w_M = 0.675W$；右两列为 $24\times 16$ 窗口边界）}
+  \label{tab:slip}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{crrrrrcl}
+    \toprule
+    $\lambda_b = \ell_b/W$ & $R_A(\infty)$ & $\Delta(0.08)$ (\%) & $\Delta(\infty)$ (\%) & $D^*(\lambda_b)$ & A 回流 (\%) & $w_M^{\mathrm{visc}}(\Delta_\infty=0)$ & 符号反转类型（相对 $w_M^{\mathrm{ohm}}=0.7020$） \\
+    \midrule
+    $0.000$ & 250.316 & $+0.1741$ & $\mathbf{-0.0995}$ & $\mathbf{0.3851}$ & 0.684 & \textbf{0.6702} & I 型 ($+\to -$): $[0.670, 0.702]$ \\
+    $0.005$ & 239.822 & $+0.1736$ & $\mathbf{-0.0859}$ & $\mathbf{0.4219}$ & 0.699 & --- & I 型 ($+\to -$) \\
+    $0.010$ & 233.459 & $+0.1810$ & $\mathbf{-0.0553}$ & $\mathbf{0.5410}$ & 0.700 & --- & I 型 ($+\to -$) \\
+    $0.020$ & 224.937 & $+0.2007$ & $\mathbf{+0.0251}$ & 无 & 0.701 & \textbf{0.6762} & I 型窗口右移至 $[0.676, 0.702]$ \\
+    $0.050$ & 210.263 & $+0.2510$ & $\mathbf{+0.2815}$ & 无 & 0.676 & \textbf{0.6881} & I 型窗口收窄至 $[0.688, 0.702]$ \\
+    $0.100$ & 196.250 & $+0.2979$ & $\mathbf{+0.6384}$ & 无 & 0.685 & \textbf{0.7027} & \textbf{临界极性切换点 $\lambda_b^* \approx 0.098$} \\
+    $0.250$ & 177.015 & $+0.3468$ & $\mathbf{+1.2943}$ & 无 & 0.702 & \textbf{0.7239} & \textbf{II 型 ($-\to +$): $[0.702, 0.724]$} \\
+    $1.000$ & 156.347 & $+0.3813$ & $\mathbf{+2.2342}$ & 无 & 0.739 & \textbf{0.7447} & \textbf{II 型 ($-\to +$): $[0.702, 0.745]$} \\
+    $\infty$ (镜面) & 145.145 & $+0.3947$ & $\mathbf{+2.8774}$ & 无 & \textbf{0.764} & \textbf{0.7549} & \textbf{II 型 ($-\to +$): $[0.702, 0.755]$} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig5_parametric_mid.png}
+  \caption{弯曲壁面 Navier 滑移鲁棒性与 $(w_M, D, \lambda_b)$ 相图。(a) $w_M = 0.675W$ 下 $\Delta$ 随 $\lambda_b$ 的演化；(b) 黏性过零边界 $w_M^{\mathrm{visc}}(\lambda_b)$ 在 $\lambda_b^* \approx 0.098$ 处穿越欧姆边界 $w_M^{\mathrm{ohm}} = 0.7020W$，引发 I 型到 II 型符号反转极性翻转；(c)--(d) 无滑移宽区间 $w_M$ 扫描、反转窗口内精确相边界 $D^*(w_M)$ 及强颈公差灵敏度。}
+  \label{fig:slip}
+\end{figure}
+
+\section{全部 48 种排列普查与近邻成对流体力学相互作用律}
+
+在 $24\times 16$ 加密网格上对 \{\texttt{S, S, M, M, \_, \_}\} 全部 \textbf{48 种不等价排列}进行了穷举求解（图~\ref{fig:perm}）。全谱相对展宽 $(R_{\max} - R_{\min})/\bar{R}$ 在欧姆极限为 $\mathbf{1.39\%}$（最小 \texttt{\_MSSM\_}, 最大 \texttt{S\_MM\_S}），在无滑移黏性极限增至 $\mathbf{6.19\%}$（最小 \texttt{MSSM\_\_}, 最大 \texttt{S\_MM\_S}），在镜面纯黏性极限更跃升至 $\mathbf{12.05\%}$。全部 $\binom{48}{2} = 1128$ 个构型对中，共有 \textbf{50 对（$4.4\%$）}发生欧姆--黏性排序反转（Spearman $\rho = 0.9838$），\textbf{36 对（$3.2\%$）}在无滑移与镜面边界间发生排序反转（$\rho = 0.9881$）。
+
+将包含引线接口 \texttt{L} 的 8 节点链 \texttt{L-$c_1$-$c_2$-$c_3$-$c_4$-$c_5$-$c_6$-L} 按无向近邻键统计，扣除 4 个模块数守恒约束后，相对直段背景恰有 \textbf{5 个独立近邻成对相互作用参数}：
+\begin{equation}
+  R_{\mathrm{NN}}(\pi; D, \lambda_b) = R_0 + J_{SS}\,n_{SS}(\pi) + J_{SM}\,n_{SM}(\pi) + J_{MM}\,n_{MM}(\pi) + J_{SL}\,n_{SL}(\pi) + J_{ML}\,n_{ML}(\pi).
+  \label{eq:nn}
+\end{equation}
+如表~\ref{tab:nn} 与图~\ref{fig:perm}c--d 所示，该 5 参数近邻模型横跨全部流区以 $\mathbf{R^2 = 0.9971\text{--}0.9991}$ 的极高精度定量复现了全部 48 种构型的电阻谱（残差仅 $0.02\%\text{--}0.16\%$），且所有收缩近邻键均满足吸引/屏蔽关系 $J_{SS} < J_{SM} < J_{MM} < 0$。对构型 A（$n_{SS}=1, n_{SM}=0, n_{ML}=2$）与构型 B（$n_{SS}=0, n_{SM}=3, n_{SL}=1$），式~(\ref{eq:nn}) 直接给出统一判据：
+\begin{equation}
+  \Delta_{\mathrm{NN}} \approx (J_{SS} - 3 J_{SM}) + (2 J_{ML} - J_{SL}) \approx J_{SM}\,(\mathcal{R} - 3), \qquad \mathcal{R}(D, \lambda_b, w_M) \equiv \frac{J_{SS}}{J_{SM}}.
+  \label{eq:criterion}
+\end{equation}
+因 $J_{SM} < 0$，\textbf{单一耦合比 $\mathcal{R} \lessgtr 3$ 完整统一了本文全部核心现象}：欧姆区 $\mathcal{R} = 2.74 < 3$（$R_A > R_B$）随 $D$ 增大升至无滑移黏性区 $\mathcal{R} = 3.14 > 3$（$R_A < R_B$，I 型反转）；而镜面滑移对 \texttt{S-M} 屏蔽的增益显著强于 \texttt{S-S}，将 $\mathcal{R}$ 压低至 $\mathbf{2.21 < 2.74}$，必然触发 II 型反极性反转。
+
+\begin{table}[htbp]
+  \centering
+  \caption{全部 48 种排列的 5 参数近邻成对相互作用模型拟合结果（耦合常数按 $100\,J_{\alpha\beta}/R_0$ 百分数归一化）}
+  \label{tab:nn}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrrrc}
+    \toprule
+    流区 / 边界条件 & $R^2$ & 相对 RMSE (\%) & $J_{SS}$ (\%) & $J_{SM}$ (\%) & $J_{MM}$ (\%) & $J_{SL}$ (\%) & $J_{ML}$ (\%) & $\mathcal{R} = J_{SS}/J_{SM}$ \\
+    \midrule
+    欧姆 ($D=0$) & \textbf{0.99747} & 0.0179 & $-0.826$ & $-0.302$ & $-0.123$ & $+0.035$ & $+0.018$ & $\mathbf{2.74\ (<3)}$ \\
+    边界层 ($D=0.08, \lambda_b=0$) & \textbf{0.99897} & 0.0191 & $-1.389$ & $-0.508$ & $-0.214$ & $+0.039$ & $+0.020$ & $\mathbf{2.73\ (<3)}$ \\
+    过零区 ($D=0.384, \lambda_b=0$) & \textbf{0.99913} & 0.0405 & $-3.200$ & $-1.047$ & $-0.426$ & $+0.066$ & $+0.031$ & $\mathbf{3.06\ (\approx 3)}$ \\
+    无滑移黏性 ($D=\infty, \lambda_b=0$) & \textbf{0.99909} & 0.0499 & $-3.838$ & $-1.224$ & $-0.492$ & $+0.079$ & $+0.036$ & $\mathbf{3.14\ (>3)}$ \\
+    镜面黏性 ($D=\infty, \lambda_b=\infty$) & \textbf{0.99714} & 0.1598 & $-6.356$ & $-2.870$ & $-1.535$ & $+0.362$ & $+0.240$ & $\mathbf{2.21\ (<3)}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig6_48_permutations.png}
+  \caption{全部 48 种不等价排列的穷举普查与近邻相互作用律（$24\times 16$ 加密网格，$w_M = 0.675W$）。(a) 欧姆与无滑移黏性全谱对比（50 对反转）；(b) 无滑移与镜面黏性全谱对比（36 对反转）；(c) 5 参数近邻相互作用模型预测与精确 FEM 对比；(d) 归一化近邻耦合常数 $J_{\alpha\beta}/\bar{R}$ 在三流区中的演化。}
+  \label{fig:perm}
+\end{figure}
+
+\section{实验可观测性与模型局限讨论}
+
+强颈宽度对数灵敏度 $|\partial\ln R/\partial\ln w_S|$ 在欧姆区为 $0.136$、无滑移纯黏性区达 $1.347$，表明独立刻蚀双器件难以直接分辨 $w_M=0.675W$ 处 $0.10\%$ 级的微小静态差（仅相当于 $0.074\%$ 喉宽偏差）。实验上应采取两条高信噪比路径：（1）选用极值排列对 \texttt{S\_MM\_S} 与 \texttt{MSSM\_\_}/\texttt{\_MSSM\_}，将对比度提升至 $6.19\%\text{--}12.05\%$（容许 $\sim 1\%$ 加工误差）；（2）在单一 hBN/石墨烯通道上布设六组对称分立顶栅，原位电学切换模块排列并扫描温度/载流子浓度以追踪 $\Delta(D)$ 演化。此外，本文限于线性连续流体力学模型；当强颈宽 $w_S$ 与 $\ell_{ee}$ 可比时，Knudsen 弹道过渡与层析效应对耦合比 $\mathcal{R}$ 的修正有待结合玻尔兹曼输运方程进一步定量阐明。
+
+\section{结论}
+
+本文通过喉部--壁面加密贴体 P2/P1 混合有限元、弯曲壁面 Navier 滑移求解、精确欧姆方差分解与 48 种排列穷举普查，确立了二维黏性电子模块化通道中的四项主要结论：（1）喉部加密恢复 $O(h^{3.80})$ 收敛并彻底消除电势过冲，锁定无滑移参考几何连续值 $\Delta(0) = +0.1148\%$、$\Delta(\infty) = -0.0999\%$、$D^*_\infty = 0.3842 \pm 0.0001$ 及 $D \approx 0.08$ 处的边界层非单调正峰（$+0.1741\%$）；（2）精确方差分解证实轴向速度方差 $\Delta R_{\mathrm{var},u} > 0$ 是欧姆惩罚的唯一正源（横向能量差在 $D > 0.11$ 后转负），与腔室回流涡黏性减阻竞争决定过零点；（3）弯曲壁面 Navier 滑移在 $\lambda_b^* \approx 0.098$ 处引发从 I 型（$+\to -$）到 II 型（$-\to +$）的符号反转极性翻转，并在镜面极限将全谱对比度放大至 $12.05\%$；（4）全部 48 种排列高度服从 5 参数近邻成对相互作用律（$R^2 = 0.9971\text{--}0.9991$），由单一无量纲耦合比 $\mathcal{R} = J_{SS}/J_{SM} \lessgtr 3$ 统一刻画。
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{Gurzhi1963} R. N. Gurzhi, Minimum of resistance in impurity-free conductors, \textit{Sov. Phys. JETP} \textbf{17}, 521 (1963); Hydrodynamic effects in solids at low temperature, \textit{Sov. Phys. Usp.} \textbf{11}, 255 (1968).
+
+\bibitem{Levitov2016} L. Levitov and G. Falkovich, Electron viscosity, current vortices and negative nonlocal resistance in graphene, \textit{Nat. Phys.} \textbf{12}, 672 (2016).
+
+\bibitem{Lucas2018} A. Lucas and K. C. Fong, Hydrodynamics of electrons in graphene, \textit{J. Phys.: Condens. Matter} \textbf{30}, 053001 (2018).
+
+\bibitem{Bandurin2016} D. A. Bandurin, I. Torre, R. Krishna Kumar, \textit{et al.}, Negative local resistance caused by viscous electron backflow in graphene, \textit{Science} \textbf{351}, 1055 (2016).
+
+\bibitem{Aharon2022} A. Aharon-Steinberg, T. V\"olkl, A. Kaplan, \textit{et al.}, Direct observation of vortices in an electron fluid, \textit{Nature} \textbf{607}, 74 (2022).
+
+\bibitem{Kumar2017} R. Krishna Kumar, D. A. Bandurin, F. M. D. Pellegrino, \textit{et al.}, Superballistic flow of viscous electron fluid through graphene constrictions, \textit{Nat. Phys.} \textbf{13}, 1182 (2017).
+
+\bibitem{Guo2017} H. Guo, E. Ilseven, G. Falkovich, and L. S. Levitov, Higher-than-ballistic conduction of viscous electron flows, \textit{Proc. Natl. Acad. Sci. U.S.A.} \textbf{114}, 3068 (2017).
+
+\bibitem{Sulpizio2019} J. A. Sulpizio, L. Ella, A. Rozen, \textit{et al.}, Visualizing Poiseuille flow of hydrodynamic electrons, \textit{Nature} \textbf{576}, 75 (2019).
+
+\bibitem{Ku2020} M. J. H. Ku, T. X. Zhou, Q. Li, \textit{et al.}, Imaging viscous flow of the Dirac fluid in graphene, \textit{Nature} \textbf{583}, 537 (2020).
+
+\bibitem{Krebs2023} Z. J. Krebs, W. A. Behn, S. Li, \textit{et al.}, Imaging the breaking of electrostatic dams in graphene for ballistic and viscous fluids, \textit{Science} \textbf{379}, 671 (2023).
+
+\bibitem{Hui2024} A. Hui, C. Pozderac, and B. Skinner, Two-dimensional hydrodynamic electron flow through periodic and random potentials, \textit{Phys. Rev. B} \textbf{109}, 155145 (2024).
+
+\bibitem{EstradaPRX2025} J. Estrada-\'Alvarez \textit{et al.}, Superballistic conduction in hydrodynamic antidot graphene superlattices, \textit{Phys. Rev. X} \textbf{15}, 011039 (2025).
+
+\bibitem{EstradaPRB2025} J. Estrada-\'Alvarez, F. Berm\'udez-Mendoza, F. Dom\'inguez-Adame, and E. D\'iaz, Optimal geometries for low-resistance viscous electron flow, \textit{Phys. Rev. B} \textbf{111}, 075401 (2025).
+
+\bibitem{Kiselev2019} E. I. Kiselev and J. Schmalian, The boundary conditions of viscous electron flow, \textit{Phys. Rev. B} \textbf{99}, 035430 (2019).
+
+\bibitem{Olshanskii2009} M. A. Olshanskii, G. Lube, T. Heister, and J. L\"owe, Grad-div stabilization and subgrid pressure models for the incompressible Navier--Stokes equations, \textit{Comput. Methods Appl. Mech. Eng.} \textbf{198}, 3975 (2009).
+
+\bibitem{Taylor1973} C. Taylor and P. Hood, A numerical solution of the Navier--Stokes equations using the finite element technique, \textit{Comput. Fluids} \textbf{1}, 73 (1973).
+
+\end{thebibliography}
+
+\end{document}

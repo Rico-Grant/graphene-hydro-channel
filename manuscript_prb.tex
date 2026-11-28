@@ -1,0 +1,384 @@
+\documentclass[aps,prb,reprint,nobibnotes,amsmath,amssymb,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{mathptmx}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\begin{document}
+
+\title{Ordering-dependent nonlocal hydrodynamic coupling, nearest-neighbor pairwise interaction law, and slip-induced polarity inversion in modular viscous electron channels}
+
+\author{Tianyu Cheng}
+\email[Contact author: ]{cheng.csu.pmri@gmail.com}
+\affiliation{Powder Metallurgy Research Institute, Central South University, Changsha 410083, China}
+
+\author{Yide Liu}
+\affiliation{School of Materials Science and Engineering, Henan University of Science and Technology, Luoyang 471023, China}
+
+\author{Han Wang}
+\affiliation{School of Cyber Science and Engineering, Southeast University, Nanjing 211189, China}
+
+\begin{abstract}
+In ultraclean two-dimensional (2D) conductors where momentum-conserving electron--electron collisions dominate over momentum relaxation, charge transport enters the viscous hydrodynamic regime and breaks the local Ohmic additivity of series resistances. Whereas previous studies have focused on optimizing the local boundary shape of individual bends or constrictions to minimize resistance, here we investigate how permuting the spatial order of \emph{fixed} geometric modules alters the global resistance of a multiconstriction channel. Using a body-fitted Taylor--Hood ($\mathrm{P}_2/\mathrm{P}_1$) mixed finite element framework---enhanced by smooth cubic throat-and-wall mesh clustering that resolves the sharp constriction tip curvature ($r_c = 0.01247W$), grad-div stabilization cross-checks, an exact $\mathrm{P}_2$ Laplace solver for the insulating-wall Ohmic limit ($D = 0$), and curved-wall Navier slip boundary conditions with dimensionless slip length $\lambda_b = \ell_b/W \in [0,\infty]$---we establish four main results for six-segment channels built from two strong constrictions ($\mathrm{S}$, $0.35W$), two medium constrictions ($\mathrm{M}$, $w_M$), and two straight segments ($\mathrm{\_}$, $1.0W$). First, mesh clustering reduces cross-sectional flux errors by $11\text{--}32\times$, eliminates throat pressure overshoots, and restores near-optimal $O(h^{3.80})$ energy convergence, pinning down the no-slip continuum limits of reference layouts A ($\mathrm{M\text{--}\_\text{--}S\text{--}S\text{--}\_\text{--}M}$) and B ($\mathrm{S\text{--}M\text{--}S\text{--}M\text{--}\_\text{--}\_}$) at $w_M = 0.675W$ to $\Delta(0) = +0.1148\%$, $\Delta(\infty) = -0.0999\%$, and an exact zero-crossing Gurzhi length $D^*_\infty = D_\nu^*/W = 0.3842 \pm 0.0001$, preceded by a non-monotonic Gurzhi boundary-layer peak $\Delta_{\max} = +0.1741\%$ at $D \approx 0.08$. Second, an exact orthogonal decomposition of the Ohmic drag, $\Delta R_{\mathrm{drag}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v}$ (with identically vanishing 1D hydraulic bound difference $\Delta R_{\mathrm{1D}} \equiv 0$), proves that the Ohmic penalty in layout A stems solely from axial velocity variance ($\Delta R_{\mathrm{var},u} > 0$), whereas jet collimation across the adjacent $\mathrm{S\text{--}S}$ cavity turns the transverse flow energy negative ($\Delta R_{\mathrm{trans},v} < 0$) for $D > 0.11$ while cavity-vortex shielding ($0.688\%$ recirculation flux) lowers viscous shear dissipation ($\Delta R_{\mathrm{visc}} < 0$). Third, scanning $\lambda_b \in [0,\infty]$ reveals that Type-I sign reversal ($R_A > R_B \to R_A < R_B$) at $w_M = 0.675W$ survives only for strongly diffusive edges ($\lambda_b < \lambda_{b,c} = 0.0171$); as $\lambda_b$ increases, the viscous zero-contrast boundary $w_M^{\mathrm{visc}}(\lambda_b)$ crosses the Ohmic boundary $w_M^{\mathrm{ohm}} = 0.7020W$ at a critical slip length $\lambda_b^* = 0.0969$, inducing an inverted Type-II sign reversal ($R_A < R_B \to R_A > R_B$) for partially to fully specular boundaries ($\lambda_b > \lambda_b^*$) and amplifying permutation contrast up to $12.05\%$ in the specular limit. Fourth, an exhaustive census of all 48 inequivalent permutations of $\{\mathrm{S,S,M,M,\_,\_}\}$ demonstrates that a five-parameter nearest-neighbor pairwise hydrodynamic interaction Hamiltonian captures $R^2 = 0.9971\text{--}0.9991$ of the entire resistance spectrum across all transport and slip regimes, unifying the $D$-crossover, narrow geometric window, and slip-induced polarity switch via the leading-order coupling ratio $\mathcal{R}(D,\lambda_b,w_M) \equiv J_{SS}/J_{SM} \lessgtr 3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In high-mobility two-dimensional (2D) electron systems---most notably hexagonal boron nitride (hBN)-encapsulated graphene, $\mathrm{GaAs/AlGaAs}$ quantum wells, and delafossite metals---momentum-conserving electron--electron ($\text{e--e}$) scattering can outpace momentum relaxation from impurities, phonons, and Umklapp processes over an intermediate temperature window \cite{Gurzhi1963,Levitov2016,Lucas2018,Narozhny2022}. When the $\text{e--e}$ mean free path $\ell_{ee}$ satisfies $\ell_{ee} \ll W \lesssim \ell_{\mathrm{mr}}$, where $W$ is the channel width and $\ell_{\mathrm{mr}}$ is the momentum-relaxing mean free path, collective electron motion is governed by continuum viscous hydrodynamics (the Stokes--Brinkman or Gurzhi equations). Over the past decade, hallmark signatures of viscous electron flow have been established experimentally, including negative nonlocal resistance and current whirlpools \cite{Bandurin2016,Pellegrino2016,Aharon2022}, superballistic conductance through point contacts and constrictions \cite{Guo2017,Kumar2017}, direct spatial imaging of Poiseuille parabolic profiles \cite{Sulpizio2019,Ku2020}, and local visualization of electrostatic dams in ballistic-to-viscous crossovers \cite{Krebs2023}.
+
+Geometry plays a decisive role in viscous electronic transport because momentum diffuses nonlocally across transverse and longitudinal scales set by $W$ and the Gurzhi length $D_\nu = \sqrt{\nu \tau_{\mathrm{mr}}}$ (with kinematic viscosity $\nu$ and momentum-relaxation time $\tau_{\mathrm{mr}}$). Recent theoretical and experimental studies have explored how smooth periodic or random potential landscapes channelize hydrodynamic current along percolating contours \cite{Hui2024}, how graphene antidot superlattices bend trajectories to enhance superballistic conduction \cite{EstradaPRX2025}, and how local shape optimization---specifically softening sharp corners in elbows and single constrictions---reduces resistance in both hydrodynamic and ballistic regimes \cite{EstradaPRB2025}. Concurrently, kinetic derivations by Kiselev and Schmalian \cite{Kiselev2019} established that boundary scattering at realistic sample edges must be parameterized by a finite Navier slip length $\ell_b$, interpolating between strongly diffusive etched edges ($\ell_b \lesssim \ell_{ee} \ll W$, near no-slip) and smooth gate-defined edges ($\ell_b \gg \ell_{ee}$, approaching the no-stress specular limit).
+
+Previous geometric studies have thus primarily addressed \emph{geometry optimization} of individual elements or periodic superlattices, wherein local boundary curvature and conducting area are modified to lower resistance \cite{EstradaPRB2025,EstradaPRX2025}. Here, we investigate a distinct and complementary mesoscopic question: \emph{how does the spatial ordering (permutation) of a fixed set of geometric modules affect the global resistance of a viscous electronic channel?} In a one-dimensional (1D) local Ohmic circuit, resistors in series commute identically. In a 2D electron fluid, however, shear layers, jet collimation, and corner/cavity recirculation vortices spill across module boundaries, generating \emph{ordering-dependent nonlocal hydrodynamic coupling}. Consequently, two channels assembled from the exact same building blocks---sharing identical total area, perimeter, throat widths, and local wall curvatures---exhibit different resistances solely due to their serial arrangement, and can even reverse their relative resistance ranking ($R_A > R_B \to R_A < R_B$) as $D = D_\nu/W$ is tuned from the Ohmic regime to the viscous regime.
+
+Establishing whether such ordering contrasts and sign reversals represent robust physical phenomena rather than numerical or model-specific artifacts requires overcoming three challenges. First, when contrasting two permutations near a zero-crossing point, relative resistance differences can fall to $10^{-5}\text{--}10^{-3}$; in standard uniform-grid mixed finite element discretizations, weak incompressibility errors near high-curvature constriction tips can exceed the target signal itself. Second, examining a single pair of layouts under strict no-slip boundary conditions ($\bm{j}|_{\mathrm{wall}} = \bm{0}$) leaves open whether the effect is a cherry-picked coincidence and whether it survives realistic finite slip lengths $\lambda_b = \ell_b/W > 0$ \cite{Kiselev2019,EstradaPRB2025}. Third, because any two permutations of the same modules share the exact same 1D cross-sectional area integral $\int [2h(x)]^{-1} dx$, naive Cauchy--Schwarz bounds fail to explain why one ordering incurs greater Ohmic dissipation than another.
+
+In this work, we resolve all three issues through an upgraded body-fitted Taylor--Hood ($\mathrm{P}_2/\mathrm{P}_1$) mixed finite element framework incorporating throat-and-wall cubic mesh clustering, curved-wall Navier slip boundary conditions, an exact $\mathrm{P}_2$ Laplace solver for the $D = 0$ Ohmic limit, and an exhaustive census of all 48 inequivalent six-module permutations. Beyond locking down continuum benchmarks for the reference pair to five-digit precision, we uncover (i) a singular-perturbation Gurzhi boundary-layer peak at $D \approx 0.08$, (ii) an exact orthogonal variance decomposition isolating axial profile non-uniformity from transverse streamline deflection, (iii) a critical slip length $\lambda_b^* = 0.0969$ across which the Ohmic-to-viscous sign reversal inverts its polarity from Type-I ($+\to -$) to Type-II ($-\to +$) while specular slip amplifies ordering contrast by nearly an order of magnitude, and (iv) a five-parameter nearest-neighbor pairwise hydrodynamic interaction law ($R^2 = 0.9971\text{--}0.9991$) that unifies all regimes via a single dimensionless coupling ratio $\mathcal{R} = J_{SS}/J_{SM} \lessgtr 3$.
+
+\section{Hydrodynamic Model, Curved-Wall Slip, and Variance Decomposition}
+
+\subsection{Symmetric-stress Stokes--Brinkman formulation}
+
+We consider steady, linear-response 2D electronic transport in the absence of a magnetic field. Normalizing spatial coordinates by the straight-lead width $W = 1$, total current flux by $I = \int_{-h(x)}^{h(x)} u(x,y)\,dy = 1$, and electrochemical potential $\phi$ (which absorbs hydrodynamic pressure corrections \cite{Levitov2016,Lucas2018}) by the bulk Drude conductivity factor, the dimensionless sheet current density $\bm{j} = (u, v)$ satisfies the incompressible Stokes--Brinkman equations:
+\begin{equation}
+  \alpha \bm{j} - \nabla \cdot \big[2\beta\,\varepsilon(\bm{j})\big] + \nabla \phi = \bm{0}, \qquad \nabla \cdot \bm{j} = 0,
+  \label{eq:sb}
+\end{equation}
+where $\varepsilon_{ik}(\bm{j}) = \frac{1}{2}(\partial_i j_k + \partial_k j_i)$ is the symmetric strain-rate tensor and $D = D_\nu/W = \sqrt{\nu\tau_{\mathrm{mr}}}/W$ is the dimensionless Gurzhi length. For finite $D \in (0,\infty)$, $(\alpha,\beta) = (1, D^2)$. In the pure viscous limit ($D \to \infty$, $\tau_{\mathrm{mr}} \to \infty$), we rescale $\phi$ by $D^2$ and set $(\alpha,\beta) = (0, 1)$. In the strict Ohmic limit ($D = 0$, $\nu = 0$), Eq.~(\ref{eq:sb}) reduces to the Laplace problem $\nabla^2 \phi = 0$ with $\bm{j} = -\nabla\phi$ and insulating walls $\partial_n \phi|_{\mathrm{wall}} = 0$.
+
+Although $\nabla\cdot[2\varepsilon(\bm{j})] = \nabla^2 \bm{j}$ for pointwise divergence-free fields, retaining the symmetric stress tensor $2\beta\,\varepsilon(\bm{j})$ in the variational form is essential when imposing Navier slip on curved boundaries so that the natural boundary traction matches the physical tangential shear stress $\bm{t}\cdot(\bm{\sigma}\bm{n}) = 2\beta\,\bm{t}\cdot\varepsilon(\bm{j})\bm{n}$ \cite{Kiselev2019}.
+
+\subsection{Modular channel geometry and 48-permutation space}
+
+The channel has total length $L = 8.4W$, comprising left and right straight leads of length $3W$ ($x \in [0, 3.0]$ and $[5.4, 8.4]$) flanking six contiguous modules of length $\ell = 0.4W$ ($x \in [3.0, 5.4]$). The domain is reflection-symmetric about $y = 0$, with upper half-width $h(x)$ given by the $C^3$-smooth profile
+\begin{equation}
+  h(x) = \frac{1 - a_k \sin^4\!\big[\pi (x - x_k)/\ell\big]}{2}, \qquad x \in [x_k, x_{k+1}],
+  \label{eq:wall}
+\end{equation}
+for $x_k = 3.0 + 0.4k$ ($k = 0,\dots,5$) and $a_k = 0$ outside $[3.0, 5.4]$. Each module belongs to one of three types: a strong constriction ($\mathrm{S}$, minimum neck width $w_S = 0.35W$, $a = 0.65$), a medium constriction ($\mathrm{M}$, minimum neck width $w_M \in [0.50W, 0.85W]$ with reference value $w_M = 0.675W$, $a = 1 - w_M/W$), or a straight segment ($\mathrm{\_}$, width $1.0W$, $a = 0$). Because $\sin^4\theta$ has vanishing first, second, and third derivatives at $\theta = 0, \pi$, $h(x)$ is $C^3$-continuous across all module junctions. However, at the strong throat apex ($\theta = \pi/2$), the wall curvature is extreme:
+\begin{equation}
+  h''_{\mathrm{tip}} = 2a\left(\frac{\pi}{\ell}\right)^2 = 80.19\,W^{-1}, \qquad r_c = \frac{1}{h''_{\mathrm{tip}}} = 0.01247\,W,
+  \label{eq:curv}
+\end{equation}
+with maximum wall slope $\max|h'(x)| = 3.316$ ($73.2^\circ$). Resolving this rounded wedge tip ($r_c \approx 0.036\,w_S$) is the primary numerical bottleneck.
+
+Fixing the multiset $\{\mathrm{S,S,M,M,\_,\_}\}$ yields $6!/(2!^3) = 90$ sequences. By Lorentz reciprocity (time-reversal symmetry of linear Stokes--Brinkman flow), reversed sequences $\pi$ and $\pi^{\mathrm{rev}}$ possess identical resistance $R(\pi) = R(\pi^{\mathrm{rev}})$. Accounting for the $3! = 6$ palindromic sequences ($\mathrm{SM\_\_MS}$, $\mathrm{S\_MM\_S}$, $\mathrm{MS\_\_SM}$, $\mathrm{M\_SS\_M}$, $\mathrm{\_SMMS\_}$, $\mathrm{\_MSSM\_}$) and $84/2 = 42$ chiral pairs leaves exactly \textbf{48 inequivalent configurations}. Our detailed mechanistic study focuses on the benchmark pair shown in Figs.~\ref{fig:geom}(a) and \ref{fig:geom}(b): symmetric layout A ($\mathrm{M\text{--}\_\text{--}S\text{--}S\text{--}\_\text{--}M}$) versus alternating layout B ($\mathrm{S\text{--}M\text{--}S\text{--}M\text{--}\_\text{--}\_}$), before expanding to all 48 configurations in Sec.~VI.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig1_geometry.pdf}
+  \caption{Modular channel layouts and body-fitted mesh refinement. (a) Symmetric layout A ($\mathrm{M\text{--}\_\text{--}S\text{--}S\text{--}\_\text{--}M}$) and (b) asymmetric layout B ($\mathrm{S\text{--}M\text{--}S\text{--}M\text{--}\_\text{--}\_}$) over the active region, flanked by $3W$ leads on each side ($w_S = 0.35W$, reference $w_M = 0.675W$, module length $\ell = 0.4W$). (c) Baseline uniform triangulation ($16\times 10$, $\Delta x/r_c = 2.00$) versus (d) smooth throat-and-wall clustered triangulation ($16\times 10$, $\Delta x_{\min}/r_c = 0.56$) zoomed near the adjacent strong constrictions of layout A; red circles mark the strong-throat tips with radius of curvature $r_c = 0.0125W$.}
+  \label{fig:geom}
+\end{figure*}
+
+\subsection{Curved-wall Navier slip boundary conditions}
+
+Exploiting symmetry about $y = 0$, we solve on the upper half-domain $\Omega^+ = \{(x,y) \mid 0 \le x \le L,\, 0 \le y \le h(x)\}$ with $v = 0$ and $\partial_y u = 0$ along $y = 0$. Along the curved upper wall $\Gamma_{\mathrm{wall}}$ [$y = h(x)$], with outward unit normal $\bm{n} = (-h', 1)/\sqrt{1+h'^2}$ and unit tangent $\bm{t} = (1, h')/\sqrt{1+h'^2}$, we impose impermeability and the Navier slip condition \cite{Kiselev2019}:
+\begin{equation}
+  \bm{j}\cdot\bm{n} = 0, \qquad 2\,\bm{t}\cdot\varepsilon(\bm{j})\bm{n} = -\frac{1}{\lambda_b}(\bm{j}\cdot\bm{t}),
+  \label{eq:navier}
+\end{equation}
+where $\lambda_b = \ell_b/W \in [0,\infty]$ is the dimensionless slip length ($\lambda_b = 0$ recovers no-slip $\bm{j} = \bm{0}$; $\lambda_b \to \infty$ yields the free-slip specular limit). At the inlet and outlet ($x = 0, L$), we prescribe the exact fully developed velocity profile $v_{\mathrm{end}} = 0$ and
+\begin{equation}
+  u_{\mathrm{end}}(z) = \begin{cases}
+    \dfrac{3(1 - z^2 + 4\lambda_b)}{2(1 + 6\lambda_b)}, & D = \infty, \\[8pt]
+    \dfrac{1 - A\cosh(kz)}{1 - A\sinh(k)/k}, & 0 < D < \infty,
+  \end{cases}
+  \label{eq:inlet}
+\end{equation}
+where $z = y/h(x) \in [0,1]$, $k = 1/(2D)$, $A = [\cosh k + 2\lambda_b k\sinh k]^{-1}$, and $u_{\mathrm{end}}(z) \equiv 1$ for $\lambda_b = \infty$. Only a single potential degree of freedom is pinned to fix the additive gauge of $\phi$. The corresponding analytical resistance of a straight channel of length $L$ for arbitrary $(D, \lambda_b)$ is
+\begin{equation}
+  R_{\mathrm{straight}} = \begin{cases}
+    \dfrac{12L}{1 + 6\lambda_b}, & D = \infty, \\[8pt]
+    \dfrac{L}{1 - \frac{\tanh(k)/k}{1 + 2\lambda_b k\tanh(k)}}, & 0 < D < \infty, \\[6pt]
+    L, & D = 0.
+  \end{cases}
+  \label{eq:straight}
+\end{equation}
+By global power balance, the normalized resistance $R = P/I^2 = \bar{\phi}(0) - \bar{\phi}(L)$ decomposes into bulk Drude drag, bulk viscous strain, and wall slip friction:
+\begin{align}
+  R &= R_{\mathrm{drag}} + R_{\mathrm{visc,bulk}} + R_{\mathrm{slip,wall}} \nonumber \\
+    &= 2\int_{\Omega^+} \alpha|\bm{j}|^2\,dA + 2\int_{\Omega^+} 2\beta|\varepsilon(\bm{j})|^2\,dA + 2\int_{\Gamma_{\mathrm{wall}}} \frac{\beta}{\lambda_b}(\bm{j}\cdot\bm{t})^2\,ds.
+  \label{eq:power}
+\end{align}
+Under strict no-slip ($\lambda_b = 0$) and exact incompressibility ($\nabla\cdot\bm{j} = 0$), integration by parts yields $2\int_{\Omega} |\varepsilon(\bm{j})|^2 dA = \int_{\Omega} |\nabla\bm{j}|^2 dA$; discretely, their difference equals $\beta\|\nabla\cdot\bm{j}_h\|_{L^2(\Omega)}^2$, providing a direct energetic gauge of weak divergence errors. We quantify the ordering contrast between layouts A and B via
+\begin{equation}
+  \Delta(D, \lambda_b) = 100\left[\frac{R_A(D, \lambda_b)}{R_B(D, \lambda_b)} - 1\right]\,(\%).
+  \label{eq:delta}
+\end{equation}
+
+\subsection{Exact orthogonal variance decomposition of Ohmic drag}
+
+For any single cross section, the Cauchy--Schwarz inequality gives $\int_{-h}^h u^2\,dy \ge I^2/(2h)$. However, because any two permutations $\pi_1, \pi_2$ contain the exact same multiset of modules, their 1D hydraulic-mean lower bounds are \emph{identically equal}:
+\begin{equation}
+  R_{\mathrm{1D}} = \int_0^L \frac{I^2}{2h_{\pi_1}(x)}\,dx \equiv \int_0^L \frac{I^2}{2h_{\pi_2}(x)}\,dx \implies \Delta R_{\mathrm{1D}} \equiv 0.
+  \label{eq:r1d}
+\end{equation}
+Expanding $u(x,y) = I/[2h(x)] + \delta u(x,y)$ with $\int_{-h}^h \delta u\,dy = 0$ yields an exact three-term orthogonal decomposition of $R_{\mathrm{drag}}$:
+\begin{equation}
+  R_{\mathrm{drag}} = R_{\mathrm{1D}} + \underbrace{2\int_{\Omega^+} \left[u - \frac{I}{2h(x)}\right]^2 dA}_{R_{\mathrm{var},u}\text{ (axial profile variance)}} + \underbrace{2\int_{\Omega^+} v^2\,dA}_{R_{\mathrm{trans},v}\text{ (transverse flow)}},
+  \label{eq:var}
+\end{equation}
+so that the Ohmic drag difference between any two permutations obeys
+\begin{equation}
+  \Delta R_{\mathrm{drag}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v}.
+  \label{eq:dvar}
+\end{equation}
+Equation~(\ref{eq:dvar}) rigorously separates dissipation caused by cross-sectional current concentration ($\Delta R_{\mathrm{var},u}$) from dissipation due to streamline bending ($\Delta R_{\mathrm{trans},v}$).
+
+\section{Mixed Finite Element Methodology and Verification}
+
+\subsection{Throat-clustered mapping and curved-wall slip discretization}
+
+We map $\Omega^+$ onto the reference rectangle $\hat{\Omega} = [0, L]\times[0, 1]$ via $(x, z) \mapsto (x, z h(x))$ with Jacobian $\det J = h(x)$ and physical gradient $(\partial_x, \partial_y) = (\partial_{\hat{x}} - [z h'/h]\partial_z,\, h^{-1}\partial_z)$. $\hat{\Omega}$ is triangulated on a structured $(n_{\mathrm{tot}}+1)\times(m+1)$ grid (with $n$ axial subdivisions per module, $2n$ in each lead, and $m$ transverse layers) using alternating diagonals, inf--sup stable continuous $\mathrm{P}_2$ velocity and $\mathrm{P}_1$ potential elements (Taylor--Hood) \cite{Taylor1973}, and seven-point degree-5 Dunavant quadrature that evaluates $h(x)$ and $h'(x)$ analytically at every quadrature point.
+
+On a baseline uniform grid, even fine meshes ($36\times 22$ and $48\times 28$) have axial steps $\Delta x/r_c = 0.89$ and $0.67$ across the strong throat tip [Eq.~(\ref{eq:curv})], under-resolving local stress gradients. To overcome this without inflating the degree-of-freedom count $N_{\mathrm{dof}}$---and while preserving identical reference grids across all layouts so systematic discretization errors cancel---we apply $C^\infty$ cubic coordinate clustering [Figs.~\ref{fig:geom}(c) and \ref{fig:geom}(d)]: (i) within each module, uniform $s \in [-1,1]$ maps to $t(s) = (1 - c_x)s + c_x s^3$ with $c_x = 0.72$, compressing the throat-tip step by $(1 - c_x) = 0.28\times$ ($3.57\times$ finer resolution); (ii) left and right leads are graded toward $x = 3.0$ and $5.4$ with $c_{\mathrm{lead}} = 0.75$; and (iii) uniform transverse $\zeta \in [0,1]$ maps to $z = 1 - [(1 - c_z)(1 - \zeta) + c_z(1 - \zeta)^3]$ with $c_z = 0.40$ (increased to $0.60$ for ultra-small $D \le 0.03$), resolving both viscous wall shear and thin Gurzhi layers $\delta \sim D$.
+
+For $\lambda_b > 0$, the 1D Robin integral in Eq.~(\ref{eq:power}) is assembled over all $\mathrm{P}_2$ wall edges via five-point Gauss--Legendre quadrature with exact arc-length $ds = \sqrt{1 + h'(x)^2}\,dx$. We then apply a sparse orthogonal nodal rotation $\bm{U} = \mathsf{R}_{\mathrm{rot}}\tilde{\bm{U}}$ that rotates interior wall velocity nodes from $(u_i, v_i)$ to local tangential-normal components $(j_{t,i}, j_{n,i})$, enforcing $j_{n,i} = 0$ strongly in $\tilde{\mathsf{A}} = \mathsf{R}_{\mathrm{rot}}^T \mathsf{A} \mathsf{R}_{\mathrm{rot}}$ while leaving $j_{t,i}$ free. Optional grad-div stabilization $\gamma\beta(\nabla\cdot\bm{j}_h, \nabla\cdot\bm{v}_h)$ \cite{Olshanskii2009} is included for independent mass-conservation cross-checks, sparse systems are factored via direct LU (\textsc{SuperLU}), cross-sectional fluxes and streamfunctions $\psi(x,y) = \int_0^y u(x,y')\,dy'$ are integrated via exact piecewise-quadratic Simpson rules, and zero crossings $D^*$ are located via Brent's method to tolerance $10^{-6}$.
+
+\subsection{Analytical benchmarks, symmetry, and mesh convergence}
+
+\begin{table*}[t]
+  \caption{Mesh convergence in the pure viscous limit ($D = \infty$) and exact Ohmic Laplace limit ($D = 0$) at the reference geometry ($w_M = 0.675W$, $\lambda_b = 0$). Here $R_A, R_B$ use the standard $|\nabla\bm{j}|^2$ no-slip bilinear form (at $36\times 22$, the symmetric-strain $2|\varepsilon(\bm{j})|^2$ form gives $R_A = 250.3160$ and $\Delta = -0.09946\%$, converging to the identical continuum limit). Richardson extrapolation uses the three finest clustered grids ($36\times 22$, $48\times 28$, $64\times 36$) with $h_{\mathrm{eff}} = N_{\mathrm{dof}}^{-1/2}$, yielding empirical orders $p = 3.80$ for $R_{A,B}$ and $p = 3.35$ for $\Delta$.}
+  \label{tab:conv}
+  \begin{ruledtabular}
+  \begin{tabular}{lcrrrrrrr}
+    Scheme & Grid $n\times m$ & $N_{\mathrm{dof}}$ & $R_A$ & $R_B$ & $\Delta$ (\%) & $\|\nabla\cdot\bm{j}\|_{L^2}$ (A) & Max flux err. & $\max\phi$ (A) \\
+    \colrule
+    Uniform $\mathrm{P}_2/\mathrm{P}_1$ & $16\times 10$ & 15\,253 & 250.9972 & 251.2203 & $-0.08881$ & 1.5748 & $4.17\times 10^{-3}$ & $+20.35$ \\
+    Uniform $\mathrm{P}_2/\mathrm{P}_1$ & $24\times 16$ & 35\,843 & 250.7233 & 250.9640 & $-0.09591$ & 0.8709 & $1.46\times 10^{-3}$ & $+30.50$ \\
+    Uniform $\mathrm{P}_2/\mathrm{P}_1$ & $36\times 22$ & 73\,193 & 250.4329 & 250.6801 & $-0.09859$ & 0.4514 & $3.75\times 10^{-4}$ & $+24.16$ \\
+    Uniform $\mathrm{P}_2/\mathrm{P}_1$ & $48\times 28$ & 123\,503 & 250.3197 & 250.5688 & $-0.09941$ & 0.2658 & $1.03\times 10^{-4}$ & $+8.49$ \\
+    \colrule
+    Clustered $\mathrm{P}_2/\mathrm{P}_1$ & $16\times 10$ & 15\,253 & 251.0215 & 251.2689 & $-0.09847$ & 0.8213 & $3.48\times 10^{-4}$ & $+6.60$ \\
+    Clustered $\mathrm{P}_2/\mathrm{P}_1$ & $24\times 16$ & 35\,843 & 250.4468 & 250.6950 & $-0.09901$ & 0.4031 & $9.29\times 10^{-5}$ & $+3.54$ \\
+    Clustered $\mathrm{P}_2/\mathrm{P}_1$ & $36\times 22$ & 73\,193 & 250.2817 & 250.5314 & $-0.09965$ & 0.2060 & $2.28\times 10^{-5}$ & $+1.60$ \\
+    Clustered $\mathrm{P}_2/\mathrm{P}_1$ & $48\times 28$ & 123\,503 & 250.2474 & 250.4974 & $-0.09981$ & 0.1239 & $9.16\times 10^{-6}$ & $0.00$ \\
+    Clustered $\mathrm{P}_2/\mathrm{P}_1$ & $64\times 36$ & 212\,243 & 250.2345 & 250.4847 & $-0.09988$ & 0.0736 & $3.22\times 10^{-6}$ & $0.00$ \\
+    Clustered + GD ($\gamma=2$) & $48\times 28$ & 123\,503 & 250.2523 & 250.5022 & $-0.09976$ & 0.0914 & $5.71\times 10^{-6}$ & $+4.30$ \\
+    Richardson extrap. & $\infty$ & $\infty$ & 250.2272 & 250.4775 & $-0.09992$ & 0 & 0 & 0 \\
+    \colrule
+    Ohmic $\mathrm{P}_2$ ($D=0$) & $64\times 36$ & 53\,517 & 9.630512 & 9.619468 & $+0.11482$ & --- & --- & --- \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig2_convergence.pdf}
+  \caption{Verification and mesh convergence of the throat-clustered mixed finite element solver ($w_M = 0.675W$, $\lambda_b = 0$). (a) Pure viscous resistance $R_A(D=\infty)$ comparing $|\nabla\bm{j}|^2$, $2|\varepsilon(\bm{j})|^2$, and grad-div stabilized ($\gamma=2$) formulations. (b) Log--log scaling of maximum cross-sectional flux error and $\|\nabla\cdot\bm{j}\|_{L^2}$ versus $N_{\mathrm{dof}}$. (c) Convergence of $\Delta(D=\infty)$ toward $-0.0999\%$ alongside an independent streamfunction benchmark ($-0.0993\%$). (d) Convergence of the zero-crossing Gurzhi length $D^*$ toward $D^*_\infty = 0.38421$.}
+  \label{fig:conv}
+\end{figure*}
+
+Across all $(D, \lambda_b)$ combinations, the solver reproduces the analytical straight-channel resistance [Eq.~(\ref{eq:straight})] to relative errors of $10^{-15}\text{--}10^{-12}$ for $D = \infty$ ($\lambda_b \in \{0, 0.05, 0.2, 1.0, \infty\}$), $1.1\times 10^{-11}$ for $D = 0$, and $10^{-15}\text{--}4.8\times 10^{-7}$ for finite $D \in [0.01, 5.0]$. Global power balance $|R - R_\phi|/R$ on curved layout A holds to $10^{-12}$ at $\lambda_b = 0$ and $4.9\text{--}6.6\times 10^{-6}$ for $\lambda_b \in (0,\infty]$ on $36\times 22$ (shrinking at rate $O(h^3)$ as quadratic normal leakage between curved wall nodes vanishes). Discrete Lorentz reciprocity $|R(\pi) - R(\pi^{\mathrm{rev}})|/R(\pi)$ tested across chiral pairs ($\mathrm{SMSM\_\_}$, $\mathrm{MSS\_M\_}$, $\mathrm{S\_M\_MS}$) holds to $3.5\times 10^{-13}$ at $D = 0$, $6\times 10^{-9}$ at $\lambda_b = 0$, and $6\times 10^{-7}\text{--}1.1\times 10^{-5}$ at $\lambda_b = 0.1$, while left--right reflection symmetry in layout A holds to $3.4\times 10^{-8}$.
+
+Table~\ref{tab:conv} and Fig.~\ref{fig:conv} demonstrate the impact of throat clustering. On uniform meshes, under-resolving $r_c = 0.01247W$ degrades the apparent convergence order of $R_A$ and $R_B$ to $p \approx 2.00$ and produces spurious $\mathrm{P}_1$ potential overshoots ($\max\phi = +30.50$ at $24\times 16$ and $+8.49$ at $48\times 28$, despite inlet $\phi = 0$ and outlet $\phi \approx -250.4$). Throat clustering reduces the maximum cross-sectional flux error at $48\times 28$ by $11.3\times$ ($1.03\times 10^{-4} \to 9.16\times 10^{-6}$, reaching $3.22\times 10^{-6}$ at $64\times 36$), \emph{completely eliminates} the pressure overshoot ($\max\phi = 0.00$), and restores near-optimal Taylor--Hood energy convergence $p = 3.80$, yielding continuum limits $R_A^\infty = 250.2272$, $R_B^\infty = 250.4775$, and $\Delta_\infty = -0.09992\%$ (consistent with an independent streamfunction benchmark of $-0.09926\%$ to $6.6\times 10^{-4}$ percentage points). Notably, $\sim 98.3\%$ of the local throat discretization error cancels in $R_A - R_B$ on uniform grids because both layouts share identical throat meshes.
+
+Near the zero crossing [Fig.~\ref{fig:conv}(d)], Brent root-finding on clustered meshes yields $D^* = 0.385980$ ($24\times 16$), $0.384733$ ($36\times 22$; $0.384986$ with $\gamma = 2$), $0.384422$ ($48\times 28$, flux error $9.44\times 10^{-6}$), and $0.384292$ ($64\times 36$, flux error $3.28\times 10^{-6}$), extrapolating at order $p = 3.40$ to $D^*_\infty = 0.38421 \pm 0.0001$. Crucially, on the $48\times 28$ and $64\times 36$ clustered meshes, the continuity error falls well below the contrast signal itself [e.g., $|\Delta(0.38)| = 1.70\times 10^{-5}$], establishing $D^*_\infty$ without relying on error cancellation.
+
+\section{No-Slip Transport Regimes and Mechanism of Sign Reversal}
+
+\subsection{Cavity vortices and inter-module shear spillover}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig3_vortices.pdf}
+  \caption{Normalized current density $|\bm{j}|/(I/W)$ and exact streamfunction contours in the pure viscous no-slip limit ($D = \infty$, $48\times 28$ clustered mesh, $w_M = 0.675W$). White contours trace the main transport flux ($\psi \in [0.05, 0.495]$); coral contours ($\psi > 0.5$) isolate near-wall recirculation vortices. Layout A traps a strong symmetric vortex pair inside the $\mathrm{S\text{--}S}$ cavity ($0.69\%$ recirculation flux), collimating the central jet, whereas layout B forms three weaker separated eddies ($0.20\text{--}0.23\%$).}
+  \label{fig:vort}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig4_mechanism.pdf}
+  \caption{Mechanism of the no-slip Ohmic-to-viscous sign reversal ($w_M = 0.675W$, $\lambda_b = 0$). (a) Full contrast curve $\Delta(D)$ from $D = 0.01$ to $5.0$, showing the linear singular-perturbation approach to the exact Laplace limit $\Delta(0) = +0.1148\%$, the Gurzhi boundary-layer peak at $D \approx 0.08$ ($+0.174\%$), and the zero crossing at $D^*_\infty = 0.3842$. (b) Exact decomposition $\Delta R_{\mathrm{tot}} = \Delta R_{\mathrm{var},u} + \Delta R_{\mathrm{trans},v} + \Delta R_{\mathrm{visc}}$ ($\Delta R_{\mathrm{1D}} \equiv 0$). (c) Pure viscous dissipation difference $P_A - P_B$ grouped by module type ($48\times 28$ clustered mesh).}
+  \label{fig:mech}
+\end{figure*}
+
+Figure~\ref{fig:vort} compares the viscous flow topology of layouts A and B at $D = \infty$ ($\lambda_b = 0$). In layout A, placing the two strong constrictions adjacent ($\mathrm{S\text{--}S}$) traps a symmetric pair of recirculation vortices in the intervening cavity [$x \in [4.07, 4.33]$, vortex centers at $(4.200W, \pm 0.330W)$], carrying $200\max(\psi - 0.5) = 0.688\%$ of the total current $I$ in reverse flow ($\min u_x = -0.0337$). These vortices act as a hydrodynamic ``lubricating cushion'' that keeps the central high-speed jet collimated across the cavity without re-expanding to the walls. In layout B, separating the two strong necks with medium constrictions breaks this coupling into three flatter, weaker eddy pairs centered near $x = 3.40, 3.80, 4.21W$, each recirculating only $0.200\%\text{--}0.229\%$ of $I$ ($\min u_x = -0.0180$).
+
+Summing viscous dissipation by module type on the $48\times 28$ clustered mesh [Fig.~\ref{fig:mech}(c)] reveals intense inter-module shear spillover: entry/exit velocity gradients generated at each strong throat spill into neighboring segments, shifting dissipation by $+0.28$ in $2\times\mathrm{S}$, $-6.74$ in $2\times\mathrm{M}$, $+9.35$ in $2\times\mathrm{Str}$, and $-3.14$ in the leads. While individual module groups differ by $\pm 3\text{--}9$ resistance units, their sum cancels to $-0.250$ ($-0.0998\%$ of $R_B$), demonstrating that $\Delta$ is a second-order nonlocal coupling residual.
+
+\subsection{Singular-perturbation peak and exact variance split}
+
+\begin{table}[b]
+  \caption{Exact orthogonal Ohmic variance and viscous dissipation differences across $D \in [0,\infty]$ ($w_M = 0.675W$, $\lambda_b = 0$; $48\times 28$ for $D \le 0.03$, $36\times 22$ for $D \ge 0.04$). Every case satisfies $\Delta R_{\mathrm{1D}} = 0.0\times 10^0$ identically.}
+  \label{tab:var}
+  \begin{ruledtabular}
+  \begin{tabular}{crrrrr}
+    $D$ & $\Delta$ (\%) & $\Delta R_{\mathrm{var},u}$ & $\Delta R_{\mathrm{trans},v}$ & $\Delta R_{\mathrm{visc}}$ & Eddy A (\%) \\
+    \colrule
+    $0$ & $+0.1148$ & $+0.00613$ & $+0.00491$ & $0$ & $0$ \\
+    $0.01$ & $+0.1258$ & --- & --- & --- & $0$ \\
+    $0.02$ & $+0.1368$ & --- & --- & --- & $0$ \\
+    $0.04$ & $+0.1558$ & $+0.01000$ & $+0.00409$ & $+0.00291$ & $0.025$ \\
+    $0.08$ & $+0.1741$ & $+0.01561$ & $+0.00237$ & $+0.00399$ & $0.013$ \\
+    $0.12$ & $+0.1662$ & $+0.02314$ & $-0.00073$ & $+0.00237$ & $0.152$ \\
+    $0.15$ & $+0.1482$ & $+0.02837$ & $-0.00280$ & $-0.00028$ & $0.270$ \\
+    $0.25$ & $+0.0716$ & $+0.03883$ & $-0.00661$ & $-0.01268$ & $0.496$ \\
+    $0.384$ & $+0.0003$ & $+0.04385$ & $-0.00833$ & $-0.03539$ & $0.600$ \\
+    $0.55$ & $-0.0432$ & $+0.04601$ & $-0.00905$ & $-0.07479$ & $0.643$ \\
+    $1.00$ & $-0.0806$ & $+0.04753$ & $-0.00955$ & $-0.24943$ & $0.672$ \\
+    $\infty$ & $-0.0997$ & $0$ & $0$ & $-0.24966$ & $0.685$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
+
+Sweeping $D$ across $[0, \infty]$ [Fig.~\ref{fig:mech}(a) and Table~\ref{tab:var}] uncovers three distinct transport regimes:
+
+(1) \emph{Singular-perturbation approach to the Ohmic limit ($D \to 0^+$)}: At $D = 0$, irrotational potential flow glides tangentially along the insulating walls with zero vorticity, giving $\Delta(0) = +0.11482\%$, split nearly evenly between axial non-uniformity ($\Delta R_{\mathrm{var},u} = +0.00613$, $55.5\%$) and transverse streamline bending ($\Delta R_{\mathrm{trans},v} = +0.00491$, $44.5\%$). Introducing infinitesimal viscosity under no-slip creates a thin Gurzhi boundary layer of thickness $\delta \sim D$ along the walls, yielding a linear singular-perturbation correction $\Delta(D) = \Delta(0) + 1.11\%\,D + O(D^2)$, verified directly at $D = 0.01$ ($+0.1259\%$), $0.02$ ($+0.1368\%$), and $0.03$ ($+0.1470\%$) on $48\times 28$ and $64\times 36$ meshes.
+
+(2) \emph{Non-monotonic Gurzhi boundary-layer peak ($D \approx 0.08$)}: For $0 < D \lesssim 0.14$, cavity vortices in $\mathrm{S\text{--}S}$ remain nascent ($< 0.15\%$ recirculation) and do not yet cushion the jet. Consequently, overlapping no-slip boundary layers across the adjacent throats render $\Delta R_{\mathrm{var},u}$, $\Delta R_{\mathrm{trans},v}$, and $\Delta R_{\mathrm{visc}}$ \emph{simultaneously positive}, driving $\Delta(D)$ up to a maximum of $+0.1741\%$ at $D \approx 0.08$---more than $50\%$ above the $D = 0$ Ohmic contrast.
+
+(3) \emph{Vortex-shielded crossover ($D > 0.15 \to \infty$)}: Above $D \approx 0.11$, jet collimation across the $\mathrm{S\text{--}S}$ cavity suppresses transverse expansion and re-contraction in layout A, causing $\Delta R_{\mathrm{trans},v}$ to \emph{invert sign and turn negative} [$-0.00833$ at $D = 0.384$; Fig.~\ref{fig:mech}(b)]. Simultaneously, however, jet concentration plus near-wall backflow strongly increases the axial profile variance ($\Delta R_{\mathrm{var},u} = +0.04385$), making $\Delta R_{\mathrm{var},u}$ the sole positive source of the net Ohmic penalty $\Delta R_{\mathrm{drag}} = +0.03553$. Meanwhile, growth of the $\mathrm{S\text{--}S}$ cavity vortex ($0.60\%\text{--}0.69\%$) shields wall shear and drives $\Delta R_{\mathrm{visc}} \approx -0.250\,D^2 < 0$. Balancing $\Delta R_{\mathrm{drag}} + \Delta R_{\mathrm{visc}} = 0$ yields $D^* \approx \sqrt{0.0355/0.250} \approx 0.38$, matching the exact root $D^*_\infty = 0.3842$.
+
+\section{Boundary-Slip Sensitivity and Type-I to Type-II Polarity Inversion}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig5_slip_phase.pdf}
+  \caption{Curved-wall Navier slip sensitivity and polarity inversion of the Ohmic-to-viscous sign reversal. (a) Two-dimensional phase map $\Delta(D, \lambda_b)$ at the reference neck width $w_M = 0.675W$ ($24\times 16$ clustered mesh), showing that the negative-contrast phase ($\Delta < 0$) is confined to $D > D^*(\lambda_b)$ and $\lambda_b < \lambda_{b,c} = 0.0171$. (b) Critical viscous neck width $w_M^{\mathrm{visc}}(\lambda_b)$ [where $\Delta(\infty, \lambda_b) = 0$] crossing the slip-independent Ohmic boundary $w_M^{\mathrm{ohm}} = 0.7020W$ at $\lambda_b^* = 0.0969$, switching the reversal polarity from Type-I ($+\to -$) to Type-II ($-\to +$). (c) Direct comparison of the no-slip Type-I curve ($\lambda_b = 0, w_M = 0.675W$) against continuous Type-II curves at $(\lambda_b = 0.25, w_M = 0.715W, D^*_{\mathrm{II}} = 0.0462)$ and $(\lambda_b = \infty, w_M = 0.730W, D^*_{\mathrm{II}} = 0.0878)$; dotted lines indicate $D = 0$ limits. (d) Wide $w_M$ sweep comparing Ohmic ($D = 0$), no-slip viscous ($\lambda_b = 0$), and specular viscous ($\lambda_b = \infty$) contrasts.}
+  \label{fig:slip}
+\end{figure*}
+
+\begin{table}[b]
+  \caption{Dependence of pure viscous resistance $R_A(\infty)$, ordering contrast $\Delta$, crossover $D^*(\lambda_b)$ at $w_M = 0.675W$ ($36\times 22$), and viscous zero-contrast boundary $w_M^{\mathrm{visc}}(\lambda_b)$ ($24\times 16$) on dimensionless Navier slip length $\lambda_b = \ell_b/W$ (relative to $w_M^{\mathrm{ohm}} = 0.7020W$).}
+  \label{tab:slip}
+  \begin{ruledtabular}
+  \begin{tabular}{crrrrcc}
+    $\lambda_b$ & $R_A(\infty)$ & $\Delta(0.08)$ & $\Delta(\infty)$ & $D^*$ & $w_M^{\mathrm{visc}}$ & Regime \\
+    \colrule
+    $0$ & 250.316 & $+0.1741$ & $-0.0995$ & $0.3851$ & 0.6702 & Type-I \\
+    $0.005$ & 239.822 & $+0.1736$ & $-0.0859$ & $0.4219$ & --- & Type-I \\
+    $0.010$ & 233.459 & $+0.1810$ & $-0.0553$ & $0.5410$ & --- & Type-I \\
+    $0.020$ & 224.937 & $+0.2007$ & $+0.0251$ & --- & 0.6762 & Type-I \\
+    $0.050$ & 210.263 & $+0.2390$ & $+0.2815$ & --- & 0.6881 & Type-I \\
+    $0.0969$ & --- & --- & --- & --- & $0.7020$ & $\lambda_b^*$ switch \\
+    $0.250$ & 177.015 & $+0.3468$ & $+1.2943$ & --- & 0.7239 & Type-II \\
+    $1.000$ & 156.347 & $+0.3813$ & $+2.2342$ & --- & 0.7447 & Type-II \\
+    $\infty$ & 145.145 & $+0.3947$ & $+2.8774$ & --- & 0.7549 & Type-II \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
+
+Because realistic graphene edges exhibit partial specularity parameterized by $\lambda_b = \ell_b/W > 0$ \cite{Kiselev2019,EstradaPRB2025}, we examine the fate of both the ordering contrast and its sign reversal across $\lambda_b \in [0,\infty]$ (Fig.~\ref{fig:slip} and Table~\ref{tab:slip}). Three striking conclusions emerge:
+
+First, \emph{at the fixed reference geometry $w_M = 0.675W$, Type-I sign reversal is confined to strongly diffusive boundaries}. As shown in Fig.~\ref{fig:slip}(a), increasing $\lambda_b$ from $0$ to $0.010$ shifts $D^*$ upward from $0.3851$ to $0.5410$; at an exact critical slip length $\lambda_{b,c} = 0.01705$, $\Delta(\infty, \lambda_{b,c})$ vanishes, and for all $\lambda_b > \lambda_{b,c}$ we find $\Delta(D, \lambda_b) > 0$ for every $D$. Conclusions drawn solely from strict no-slip models at a single geometry therefore cannot be extrapolated to smooth edges.
+
+Second, \emph{approaching the specular no-stress limit ($\lambda_b \to \infty$) strongly amplifies rather than suppresses the ordering effect}. Although a straight channel has vanishing viscous resistance at $\lambda_b = \infty$ [Eq.~(\ref{eq:straight})], curved constrictions enforce longitudinal stretching and transverse compression ($\partial_x u = -\partial_y v \ne 0$), sustaining a large bulk extensional viscous resistance $R_A(\infty) = 145.15$ and a robust $\mathrm{S\text{--}S}$ cavity vortex ($0.764\%$ recirculation flux). Simultaneously, $\Delta(\infty)$ at $w_M = 0.675W$ surges nearly $29$-fold in magnitude from $-0.10\%$ (no-slip) to $+2.88\%$ (specular), and reaches $+7.90\%$ at $w_M = 0.50W$ [Fig.~\ref{fig:slip}(d)].
+
+Third, \emph{slip induces a polarity switch from Type-I ($+\to -$) to Type-II ($-\to +$) sign reversal across $\lambda_b^* = 0.0969$}. Scanning $w_M \in [0.50W, 0.85W]$ at $\lambda_b = 0$ reveals that Type-I reversal exists only within a narrow geometric window $w_M \in [w_M^{\mathrm{visc}}(0), w_M^{\mathrm{ohm}}] = [0.6701W, 0.7020W]$ where $\Delta(0) > 0$ and $\Delta(\infty) < 0$ [Fig.~\ref{fig:slip}(d)]. As $\lambda_b$ increases, $w_M^{\mathrm{ohm}} = 0.70202W$ remains unchanged (since $D = 0$ is slip-independent), whereas $w_M^{\mathrm{visc}}(\lambda_b)$ shifts monotonically upward, crossing $w_M^{\mathrm{ohm}}$ at an exact polarity-switch threshold $\lambda_b^* = 0.09688$ [Fig.~\ref{fig:slip}(b)]. For $\lambda_b > \lambda_b^*$, a wider inverted window $w_M \in (0.7020W, w_M^{\mathrm{visc}}(\lambda_b))$ opens---reaching $[0.7020W, 0.7549W]$ at $\lambda_b = \infty$---within which $\Delta(0) < 0$ while $\Delta(\infty) > 0$. Figure~\ref{fig:slip}(c) directly confirms continuous Type-II sign-reversal trajectories: at $(\lambda_b = 0.25, w_M = 0.715W)$, $\Delta(D)$ starts at $-0.0535\%$ ($D = 0$), crosses zero at $D^*_{\mathrm{II}} = 0.0462$, and plateaus at $+0.235\%$; at $(\lambda_b = \infty, w_M = 0.730W)$, $\Delta(D)$ starts at $-0.1139\%$, crosses zero at $D^*_{\mathrm{II}} = 0.0878$, and climbs to $+0.918\%$---an order-of-magnitude stronger swing than the no-slip reference case.
+
+\section{48-Permutation Spectrum and Nearest-Neighbor Pairwise Law}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures_prb/prb_fig6_permutations.pdf}
+  \caption{Exhaustive census of all 48 inequivalent permutations of $\{\mathrm{S,S,M,M,\_,\_}\}$ ($24\times 16$ clustered mesh, $w_M = 0.675W$) and nearest-neighbor pairwise interaction law. (a) Relative resistance deviation $100(R/\bar{R} - 1)$ in the no-slip viscous limit versus the Ohmic limit, colored by the adjacent strong-neck bond count $n_{SS} \in \{0, 1\}$. (b) Specular ($\lambda_b = \infty$) versus no-slip ($\lambda_b = 0$) viscous deviations, highlighting the opposite quadrant shift of A and B. (c) Parity plot of the five-parameter nearest-neighbor model [Eq.~(\ref{eq:nn})] against exact FEM across all 48 states. (d) Normalized nearest-neighbor coupling constants $100\,J_{\alpha\beta}/\bar{R}$ across regimes.}
+  \label{fig:perm}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{Least-squares fit of the five-parameter nearest-neighbor pairwise interaction Hamiltonian [Eq.~(\ref{eq:nn})] across all 48 inequivalent permutations ($24\times 16$ clustered mesh, $w_M = 0.675W$). Couplings are normalized as $100\,J_{\alpha\beta}/R_0$ (\%). The final column lists the dimensionless strong-to-medium shielding ratio $\mathcal{R} = J_{SS}/J_{SM}$ governing the leading-order sign criterion $\mathcal{R} \lessgtr 3$ [Eq.~(\ref{eq:criterion})].}
+  \label{tab:nn}
+  \begin{ruledtabular}
+  \begin{tabular}{lrrrrrrrrc}
+    Regime / Boundary condition & Spread (\%) & $R^2$ & Rel.\ RMSE (\%) & $J_{SS}$ (\%) & $J_{SM}$ (\%) & $J_{MM}$ (\%) & $J_{SL}$ (\%) & $J_{ML}$ (\%) & $\mathcal{R} = J_{SS}/J_{SM}$ \\
+    \colrule
+    Ohmic ($D = 0$) & 1.387 & 0.99747 & 0.0179 & $-0.826$ & $-0.302$ & $-0.123$ & $+0.035$ & $+0.018$ & $2.74\ (<3)$ \\
+    Boundary-layer ($D = 0.08, \lambda_b = 0$) & 2.305 & 0.99897 & 0.0191 & $-1.389$ & $-0.508$ & $-0.214$ & $+0.039$ & $+0.020$ & $2.73\ (<3)$ \\
+    Crossover ($D = 0.384, \lambda_b = 0$) & 4.982 & 0.99913 & 0.0405 & $-3.200$ & $-1.047$ & $-0.426$ & $+0.066$ & $+0.031$ & $3.06\ (\approx 3)$ \\
+    No-slip viscous ($D = \infty, \lambda_b = 0$) & 6.193 & 0.99909 & 0.0499 & $-3.838$ & $-1.224$ & $-0.492$ & $+0.079$ & $+0.036$ & $3.14\ (>3)$ \\
+    Specular viscous ($D = \infty, \lambda_b = \infty$) & 12.047 & 0.99714 & 0.1598 & $-6.356$ & $-2.870$ & $-1.535$ & $+0.362$ & $+0.240$ & $2.21\ (<3)$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+To establish that ordering effects and rank reversals reflect general mesoscopic laws rather than an isolated feature of layouts A and B, we compute the exact resistance of all 48 inequivalent permutations of $\{\mathrm{S,S,M,M,\_,\_}\}$ across five representative regimes on the $24\times 16$ clustered mesh (Fig.~\ref{fig:perm} and Table~\ref{tab:nn}).
+
+Across all 48 configurations, the relative resistance spread $(R_{\max} - R_{\min})/\bar{R}$ grows systematically with hydrodynamic collectivity and boundary slip: from $1.39\%$ in the Ohmic limit (minimum $\mathrm{\_MSSM\_} = 9.569$, maximum $\mathrm{S\_MM\_S} = 9.703$), to $2.31\%$ at $D = 0.08$, $6.19\%$ in no-slip viscous flow (minimum $\mathrm{MSSM\_\_} = 243.69$, maximum $\mathrm{S\_MM\_S} = 259.32$), and \emph{$12.05\%$ in specular viscous flow} (minimum $\mathrm{\_MSSM\_} = 135.55$, maximum $\mathrm{S\_MM\_S} = 153.02$---nearly $9\times$ the Ohmic spread). Among all $\binom{48}{2} = 1128$ layout pairs, 50 pairs ($4.4\%$) invert their resistance ranking between $D = 0$ and $D = \infty$ at $\lambda_b = 0$ [Spearman $\rho = 0.9838$; Fig.~\ref{fig:perm}(a)], with A ($\mathrm{M\_SS\_M}$) versus B ($\mathrm{SMSM\_\_}$) and its cousins ($\mathrm{MSMS\_\_}$, $\mathrm{\_MSMS\_}$) exhibiting the largest balanced bidirectional contrast. Furthermore, 36 pairs ($3.2\%$) invert their ranking at $D = \infty$ when switching from no-slip to specular walls [$\rho = 0.9881$; Fig.~\ref{fig:perm}(b)].
+
+Remarkably, the entire 48-state spectrum can be quantitatively understood via a statistical-mechanical nearest-neighbor bond model. Representing each channel as an eight-site chain $\mathrm{L\text{--}c_1\text{--}c_2\text{--}c_3\text{--}c_4\text{--}c_5\text{--}c_6\text{--}L}$ (where $\mathrm{L}$ denotes the straight leads) gives nine undirected bond counts $n_{\alpha\beta}$. Because the vertex degrees of $\mathrm{S}$ (two), $\mathrm{M}$ (two), $\mathrm{\_}$ (two), and $\mathrm{L}$ (two ends) satisfy four exact linear conservation identities, choosing the straight segment $\mathrm{\_}$ as the reference background leaves exactly \emph{five independent nearest-neighbor interaction parameters}:
+\begin{align}
+  R_{\mathrm{NN}}(\pi) &= R_0 + J_{SS} n_{SS} + J_{SM} n_{SM} + J_{MM} n_{MM} \nonumber \\
+                       &\quad + J_{SL} n_{SL} + J_{ML} n_{ML}.
+  \label{eq:nn}
+\end{align}
+As shown in Table~\ref{tab:nn} and Fig.~\ref{fig:perm}(c), Eq.~(\ref{eq:nn}) captures $R^2 = 0.9971\text{--}0.9991$ of the variance across all 48 configurations in \emph{every} regime, with relative root-mean-square residuals (arising from next-nearest-neighbor and multi-module couplings) of only $0.018\%\text{--}0.160\%$.
+
+Physically, every constriction--constriction bond is attractive ($J_{SS} < J_{SM} < J_{MM} < 0$), reflecting mutual hydrodynamic streamline shielding that lowers total dissipation whenever constrictions cluster together (hence clustered $\mathrm{MSSM\_\_}$/$\mathrm{\_MSSM\_}$ minimize $R$, whereas isolated $\mathrm{S\_MM\_S}$ maximizes $R$). Applying Eq.~(\ref{eq:nn}) to layout A ($n_{SS}=1, n_{SM}=0, n_{SL}=0, n_{ML}=2$) minus layout B ($n_{SS}=0, n_{SM}=3, n_{SL}=1, n_{ML}=0$) yields
+\begin{equation}
+  \Delta_{\mathrm{NN}} \approx (J_{SS} - 3 J_{SM}) + (2J_{ML} - J_{SL}) \approx |J_{SM}|\,(3 - \mathcal{R}),
+  \label{eq:criterion}
+\end{equation}
+where $\mathcal{R}(D, \lambda_b, w_M) \equiv J_{SS}/J_{SM} > 0$ measures the ratio of strong--strong to strong--medium nearest-neighbor shielding (and $|2J_{ML} - J_{SL}| \lesssim 0.1\%$). Equation~(\ref{eq:criterion}) unifies all three crossover phenomena at leading order: (i) under no-slip, $\mathcal{R}$ increases from $2.74 < 3$ at $D = 0$ (three $\mathrm{S\text{--}M}$ bonds outweigh one $\mathrm{S\text{--}S}$ bond $\implies R_A > R_B$) across $3$ near $D^* \approx 0.384$ ($\mathcal{R} = 3.06$, offset from $3.00$ by the $0.04\%$ beyond-nearest-neighbor residual) to $3.14 > 3$ at $D = \infty$ (one $\mathrm{S\text{--}S}$ bond outweighs three $\mathrm{S\text{--}M}$ bonds $\implies R_A < R_B$); (ii) varying $w_M$ tunes $J_{SM}(w_M)$ rapidly across $J_{SS}/3$, explaining the narrow reversal window; and (iii) releasing wall friction ($\lambda_b \to \infty$) boosts $|\mathrm{S\text{--}M}|$ shielding by $2.34\times$ versus $1.66\times$ for $|\mathrm{S\text{--}S}|$, dropping $\mathcal{R}$ to $2.21 < 2.74$ and driving the Type-II polarity switch.
+
+\section{Experimental Feasibility in Graphene and Conclusions}
+
+To assess experimental observability in hBN-encapsulated graphene, consider a channel of width $W = 1.5\text{--}2.0\,\mu\mathrm{m}$ ($w_S \approx 525\text{--}700\,\mathrm{nm}$) at $T \approx 70\text{--}200\,\mathrm{K}$ and carrier density $n_e \sim 10^{12}\,\mathrm{cm}^{-2}$, where $\nu \sim 0.08\text{--}0.15\,\mathrm{m}^2/\mathrm{s}$ and $D_\nu \sim 0.3\text{--}1.0\,\mu\mathrm{m}$ \cite{Bandurin2016,Kumar2017,Sulpizio2019,Ku2020}. This places $D = D_\nu/W \sim 0.15\text{--}0.7$ directly across the crossover scale $D^* \approx 0.38$. Simultaneously, reactive-ion-etched graphene edges typically exhibit diffuse scattering with $\ell_b \lesssim 30\,\mathrm{nm}$ ($\lambda_b \lesssim 0.015$, within the Type-I window), whereas electrostatic split-gate or cryo-etched edges achieve $\ell_b \sim 0.25\text{--}0.8\,\mu\mathrm{m}$ \cite{Sulpizio2019,Ku2020,Kiselev2019,EstradaPRB2025} ($\lambda_b \sim 0.15\text{--}0.5 > \lambda_b^* = 0.0969$, squarely within the Type-II inverted regime).
+
+Direct two-device lithography, however, faces a stringent tolerance constraint for subtle sign-reversing pairs: our finite-difference sensitivity audit yields $|\partial\ln R/\partial\ln w_S| = 0.136$ ($D = 0$), $1.058$ ($D = 0.384$), and $1.347$ ($D = \infty, \lambda_b = 0$), meaning a $0.10\%$ contrast at $w_M = 0.675W$ is equivalent to a mere $0.074\%$ ($< 0.5\,\mathrm{nm}$) throat-width mismatch. Two practical strategies overcome this limitation: (i) \emph{in situ electrostatic reconfiguration} using six identical split-gate pairs along a single hBN-encapsulated graphene channel, allowing electrical permutation between layouts A and B (including inside the wider Type-II window $w_M \approx 0.73W$ where $|\Delta|$ reaches $\sim 1\%$) without lithographic disorder; and (ii) \emph{extremal-pair comparison} between $\mathrm{S\_MM\_S}$ and $\mathrm{MSSM\_\_}$/$\mathrm{\_MSSM\_}$, which yields a massive $6.19\%\text{--}12.05\%$ hydrodynamic ordering contrast that easily exceeds standard $\sim 1\%$ nanofabrication tolerances and serves as an all-electrical viscometer and boundary-slip probe. We note that when $w_S$ approaches $\ell_{ee}$, ballistic Knudsen and tomographic corrections \cite{EstradaPRB2025,EstradaPRX2025,Kiselev2019} will renormalize $J_{\alpha\beta}$; quantifying $\mathcal{R}(\mathrm{Kn})$ via the Boltzmann transport equation is an important direction for future work.
+
+In summary, by combining throat-clustered mixed finite elements, curved-wall Navier slip, exact variance decomposition, and an exhaustive 48-permutation census, we have established the quantitative laws of ordering-dependent nonlocal hydrodynamic coupling in modular 2D viscous electron channels. While fixed-geometry Type-I sign reversal is delicate with respect to boundary slip, partial-to-specular slip induces an inverted and wider Type-II reversal above $\lambda_b^* = 0.0969$ and amplifies full-spectrum ordering contrasts up to $12.05\%$, all governed to $> 99.7\%$ accuracy by a five-parameter nearest-neighbor pairwise interaction Hamiltonian and its universal shielding ratio $\mathcal{R} = J_{SS}/J_{SM} \lessgtr 3$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Gurzhi1963}
+R.~N. Gurzhi, Minimum of resistance in impurity-free conductors, Sov. Phys. JETP \textbf{17}, 521 (1963); Hydrodynamic effects in solids at low temperature, Sov. Phys. Usp. \textbf{11}, 255 (1968).
+
+\bibitem{Levitov2016}
+L.~Levitov and G.~Falkovich, Electron viscosity, current vortices and negative nonlocal resistance in graphene, Nat. Phys. \textbf{12}, 672 (2016).
+
+\bibitem{Lucas2018}
+A.~Lucas and K.~C. Fong, Hydrodynamics of electrons in graphene, J. Phys.: Condens. Matter \textbf{30}, 053001 (2018).
+
+\bibitem{Narozhny2022}
+B.~N. Narozhny, Hydrodynamic approach to two-dimensional electron systems, Riv. Nuovo Cimento \textbf{45}, 661 (2022).
+
+\bibitem{Bandurin2016}
+D.~A. Bandurin, I.~Torre, R.~Krishna~Kumar, M.~Ben~Shalom, A.~Tomadin, A.~Principi, G.~H. Auton, E.~Khestanova, K.~S. Novoselov, I.~V. Grigorieva, L.~A. Ponomarenko, A.~K. Geim, and M.~Polini, Negative local resistance caused by viscous electron backflow in graphene, Science \textbf{351}, 1055 (2016).
+
+\bibitem{Pellegrino2016}
+F.~M.~D. Pellegrino, I.~Torre, A.~K. Geim, and M.~Polini, Electron hydrodynamics dilemma: Whirlpools or no whirlpools, Phys. Rev. B \textbf{94}, 155414 (2016).
+
+\bibitem{Aharon2022}
+A.~Aharon-Steinberg, T.~V\"olkl, A.~Kaplan, A.~K. Pariari, I.~Roy, T.~Holder, Y.~Wolf, A.~Y. Meltzer, Y.~Myasoedov, M.~E. Huber, B.~Yan, G.~Falkovich, L.~S. Levitov, M.~H\"ucker, and E.~Zeldov, Direct observation of vortices in an electron fluid, Nature (London) \textbf{607}, 74 (2022).
+
+\bibitem{Guo2017}
+H.~Guo, E.~Ilseven, G.~Falkovich, and L.~S. Levitov, Higher-than-ballistic conduction of viscous electron flows, Proc. Natl. Acad. Sci. U.S.A. \textbf{114}, 3068 (2017).
+
+\bibitem{Kumar2017}
+R.~Krishna~Kumar, D.~A. Bandurin, F.~M.~D. Pellegrino, Y.~Cao, A.~Principi, H.~Guo, G.~H. Auton, M.~Ben~Shalom, L.~A. Ponomarenko, G.~Falkovich, K.~Watanabe, T.~Taniguchi, I.~V. Grigorieva, L.~S. Levitov, M.~Polini, and A.~K. Geim, Superballistic flow of viscous electron fluid through graphene constrictions, Nat. Phys. \textbf{13}, 1182 (2017).
+
+\bibitem{Sulpizio2019}
+J.~A. Sulpizio, L.~Ella, A.~Rozen, J.~Birkbeck, D.~J. Perello, D.~Dutta, M.~Ben-Shalom, T.~Taniguchi, K.~Watanabe, T.~Holder, R.~Queiroz, A.~Principi, A.~Stern, T.~Scaffidi, A.~K. Geim, and S.~Ilani, Visualizing Poiseuille flow of hydrodynamic electrons, Nature (London) \textbf{576}, 75 (2019).
+
+\bibitem{Ku2020}
+M.~J.~H. Ku, T.~X. Zhou, Q.~Li, Y.~J. Shin, J.~K. Shi, C.~Burch, L.~E. Anderson, A.~T. Pierce, Y.~Xie, A.~Hamo, U.~Vool, H.~Zhang, F.~Casola, T.~Taniguchi, K.~Watanabe, P.~Kim, A.~Yacoby, and R.~L. Walsworth, Imaging viscous flow of the Dirac fluid in graphene, Nature (London) \textbf{583}, 537 (2020).
+
+\bibitem{Krebs2023}
+Z.~J. Krebs, W.~A. Behn, S.~Li, K.~J. Smith, K.~Watanabe, T.~Taniguchi, A.~Levchenko, and V.~W. Brar, Imaging the breaking of electrostatic dams in graphene for ballistic and viscous fluids, Science \textbf{379}, 671 (2023).
+
+\bibitem{Hui2024}
+A.~Hui, C.~Pozderac, and B.~Skinner, Two-dimensional hydrodynamic electron flow through periodic and random potentials, Phys. Rev. B \textbf{109}, 155145 (2024).
+
+\bibitem{EstradaPRX2025}
+J.~Estrada-\'Alvarez \emph{et al.}, Superballistic conduction in hydrodynamic antidot graphene superlattices, Phys. Rev. X \textbf{15}, 011039 (2025).
+
+\bibitem{EstradaPRB2025}
+J.~Estrada-\'Alvarez, F.~Berm\'udez-Mendoza, F.~Dom\'inguez-Adame, and E.~D\'iaz, Optimal geometries for low-resistance viscous electron flow, Phys. Rev. B \textbf{111}, 075401 (2025).
+
+\bibitem{Kiselev2019}
+E.~I. Kiselev and J.~Schmalian, The boundary conditions of viscous electron flow, Phys. Rev. B \textbf{99}, 035430 (2019).
+
+\bibitem{Taylor1973}
+C.~Taylor and P.~Hood, A numerical solution of the Navier--Stokes equations using the finite element technique, Comput. Fluids \textbf{1}, 73 (1973).
+
+\bibitem{Olshanskii2009}
+M.~A. Olshanskii, G.~Lube, T.~Heister, and J.~L\"owe, Grad-div stabilization and subgrid pressure models for the incompressible Navier--Stokes equations, Comput. Methods Appl. Mech. Eng. \textbf{198}, 3975 (2009).
+
+\end{thebibliography}
+
+\end{document}

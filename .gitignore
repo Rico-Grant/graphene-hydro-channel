@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+_textest/
+
+# Local archive bundles (redundant with GitHub repo / Releases)
+*.zip
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
